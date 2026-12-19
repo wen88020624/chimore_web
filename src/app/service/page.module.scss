@@ -1,123 +1,143 @@
 @use 'styles/variables.module.scss' as vars;
 
-.iconSection {
-  padding: 64px 24px;
-  max-width: vars.$max-width;
-  margin: 0 auto;
+.iconNav {
+  padding: 56px 24px;
 }
 
 .iconGrid {
+  max-width: vars.$max-width;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px 32px;
-
-  @media (max-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px 24px;
-  }
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.iconCard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+.iconLink {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 500;
   text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    color: vars.$primary-dark;
+  }
 }
 
 .iconCircle {
-  width: 100px;
-  height: 100px;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   background: vars.$primary-light;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.25s ease;
-
   color: vars.$primary-color;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 
-  &:hover {
-    transform: scale(1.05);
+  .iconLink:hover & {
+    background: vars.$primary-color;
+    color: vars.$white;
   }
 }
 
-.alternateSection {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
+.sections {
   max-width: vars.$max-width;
   margin: 0 auto;
-  padding: 64px 24px;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    text-align: center;
-    justify-items: center;
-  }
+  padding: 0 24px 72px;
 }
 
-.imageLeft {
-  .sectionContent {
-    order: 2;
-
-    @media (max-width: 768px) {
-      order: 2;
-    }
-  }
+.serviceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 48px;
+  align-items: center;
+  padding: 36px 0;
+  border-top: 1px solid vars.$border-color;
+  scroll-margin-top: calc(#{vars.$header-height} + 8px);
 }
 
-.imageRight {
-  .sectionContent {
-    order: 1;
-  }
-}
-
-.sectionContent {
-  max-width: 480px;
-}
-
-.sectionHeading {
-  color: vars.$primary-color;
+.serviceTitle {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: vars.$font-serif;
   font-size: 24px;
-  margin-bottom: 24px;
-  letter-spacing: 1px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: vars.$primary-dark;
+
+  svg {
+    flex-shrink: 0;
+    color: vars.$primary-color;
+  }
 }
 
 .serviceList {
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
 
   li {
-    padding: 14px 0;
-    border-bottom: 1px solid vars.$border-color;
+    position: relative;
+    padding-left: 18px;
+    font-size: 17px;
     color: vars.$text-secondary;
-    font-size: 15px;
-    line-height: 1.6;
 
-    &:last-child {
-      border-bottom: none;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.75em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: vars.$primary-color;
     }
   }
 }
 
-.closingSection {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 72px 24px 96px;
-  background: vars.$primary-light;
-  text-align: center;
+@media (max-width: 820px) {
+  .iconNav {
+    padding-block: 36px;
+  }
+
+  // 5 項排成 3＋2 並置中
+  .iconGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 12px;
+
+    li {
+      width: calc((100% - 24px) / 3);
+    }
+  }
+
+  .iconCircle {
+    width: 64px;
+    height: 64px;
+  }
+
+  .serviceRow {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 0;
+    scroll-margin-top: 128px;
+  }
 }
 
-.closingText {
-  text-align: center;
-  max-width: 640px;
-  margin: 0;
-  line-height: 2;
-  color: vars.$text-secondary;
-  font-size: 16px;
+@media (max-width: 480px) {
+  .serviceList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
 }

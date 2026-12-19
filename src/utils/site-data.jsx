@@ -1,12 +1,14 @@
-import { PLACEHOLDER_IMAGE } from "./site-constants";
-
 export const homeHero = {
   headline: "專業都更，展望未來",
   subline: "安居樂業 × 永續共生",
-  description:
-    "區域計畫、都市計畫與都市更新的專業顧問，從可行性評估陪您走到審議通過。",
-  ctaLabel: "了解更多",
-  ctaHref: "/intro",
+  descriptionLines: [
+    "區域計畫、都市計畫與都市更新的專業顧問，",
+    "從可行性評估陪您走到審議通過。",
+  ],
+  ctas: [
+    { label: "查看案例", href: "/projects", primary: true },
+    { label: "聯絡我們", href: "/contact" },
+  ],
 };
 
 export const homeIntro = {
@@ -50,36 +52,19 @@ export const introPhilosophy = {
     "我們以專業、誠信與創新為核心，致力於協助客戶完成都市計畫與都市更新相關業務。透過跨領域整合與務實的規劃方法，為城市發展與居住品質創造長期價值。",
 };
 
-export const teamLeaders = [
-  { name: "王○○", title: "負責人 / 都市計畫顧問", image: PLACEHOLDER_IMAGE },
-  { name: "李○○", title: "合夥人 / 都更專案主持", image: PLACEHOLDER_IMAGE },
-];
-
-export const teamMembers = [
-  { name: "陳○○", title: "都市計畫師", image: PLACEHOLDER_IMAGE },
-  { name: "林○○", title: "都更專案經理", image: PLACEHOLDER_IMAGE },
-  { name: "張○○", title: "規劃研究員", image: PLACEHOLDER_IMAGE },
-  { name: "黃○○", title: "行政專員", image: PLACEHOLDER_IMAGE },
-];
-
-export const teamStats = [
-  { label: "都更專案經驗", value: "50+", unit: "件" },
-  { label: "專業團隊人數", value: "12", unit: "人" },
-  { label: "服務年資", value: "18", unit: "年" },
-  { label: "審議通過率", value: "95", unit: "%" },
-];
-
-export const serviceIcons = [
-  { icon: "region", label: "區域計畫" },
-  { icon: "zoning", label: "都市計畫" },
-  { icon: "renewal", label: "都市更新" },
-  { icon: "research", label: "規劃研究" },
-  { icon: "feasibility", label: "可行性評估" },
-  { icon: "review", label: "審議協助" },
-];
+// 以下為空陣列時，公司簡介不顯示對應區塊；取得正式素材後填入即可
+// 人員格式：{ name, title, image }
+export const teamLeaders = [];
+export const teamMembers = [];
+// 數據格式：{ label, value, unit }
+export const teamStats = [];
+// 照片格式：{ id, src, alt }
+export const groupPhotos = [];
 
 export const serviceSections = [
   {
+    id: "region",
+    icon: "region",
     title: "區域計畫",
     items: [
       "區域計畫編撰與修訂",
@@ -87,9 +72,10 @@ export const serviceSections = [
       "土地使用與空間配置建議",
       "跨部門協調與公聽規劃",
     ],
-    imagePosition: "right",
   },
   {
+    id: "urban-planning",
+    icon: "zoning",
     title: "都市計畫",
     items: [
       "通盤檢討與細部計畫",
@@ -97,9 +83,10 @@ export const serviceSections = [
       "開發強度與公共設施檢討",
       "計畫書與圖說編製",
     ],
-    imagePosition: "left",
   },
   {
+    id: "urban-renewal",
+    icon: "renewal",
     title: "都市更新",
     items: [
       "可行性與權利變換評估",
@@ -107,9 +94,10 @@ export const serviceSections = [
       "審議程序協助",
       "住戶與地主溝通協調",
     ],
-    imagePosition: "right",
   },
   {
+    id: "research",
+    icon: "research",
     title: "規劃研究",
     items: [
       "交通與停車研究",
@@ -117,9 +105,10 @@ export const serviceSections = [
       "社會住宅與社區規劃",
       "主題性政策研究",
     ],
-    imagePosition: "left",
   },
   {
+    id: "project-management",
+    icon: "projectManagement",
     title: "專案管理",
     items: [
       "時程與里程碑管理",
@@ -127,16 +116,5 @@ export const serviceSections = [
       "審查意見回覆",
       "現場勘查與會議支援",
     ],
-    imagePosition: "right",
   },
 ];
-
-export const environmentPhotos = Array.from({ length: 6 }, (_, i) => ({
-  id: `env-${i + 1}`,
-  alt: `辦公環境 ${i + 1}`,
-}));
-
-export const groupPhotos = Array.from({ length: 6 }, (_, i) => ({
-  id: `group-${i + 1}`,
-  alt: `團隊合影 ${i + 1}`,
-}));

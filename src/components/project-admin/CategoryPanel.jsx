@@ -4,8 +4,6 @@ import FormField from "@components/new-forms/form-field";
 import { useDispatch } from "@hooks/use-redux";
 import Button from "@mui/joy/Button";
 import Chip from "@mui/joy/Chip";
-import IconButton from "@mui/joy/IconButton";
-import Input from "@mui/joy/Input";
 import Stack from "@mui/joy/Stack";
 import Typography from "@mui/joy/Typography";
 import {
@@ -51,7 +49,7 @@ export default function CategoryPanel({ categories, projects, saving }) {
   const handleDelete = (categoryId) => {
     const count = getProjectCount(categoryId);
     if (count > 0) {
-      window.alert("此分類下仍有專案，請先移動或刪除專案");
+      window.alert("此分類下仍有案例，請先移動或刪除案例");
       return;
     }
     if (window.confirm("確定要刪除此分類？")) {
@@ -60,12 +58,12 @@ export default function CategoryPanel({ categories, projects, saving }) {
   };
 
   return (
-    <section className={styles.panel}>
-      <Typography level="h3" className={styles.title}>
-        分類管理
-      </Typography>
-
-      <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
+    <div>
+      <form
+        className={styles.form}
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+      >
         <FormField
           name="title"
           control={control}
@@ -96,10 +94,10 @@ export default function CategoryPanel({ categories, projects, saving }) {
               {category.title}
             </Chip>
             <Typography level="body-sm" className={styles.count}>
-              {getProjectCount(category.id)} 件專案
+              {getProjectCount(category.id)} 件案例
             </Typography>
             {editingId === category.id ? (
-              <Input size="sm" value={category.title} readOnly />
+              <Typography level="body-sm">編輯中</Typography>
             ) : (
               <Stack direction="row" spacing={0.5}>
                 <Button
@@ -109,19 +107,19 @@ export default function CategoryPanel({ categories, projects, saving }) {
                 >
                   編輯
                 </Button>
-                <IconButton
+                <Button
                   size="sm"
                   color="danger"
                   variant="outlined"
                   onClick={() => handleDelete(category.id)}
                 >
-                  刪
-                </IconButton>
+                  刪除
+                </Button>
               </Stack>
             )}
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

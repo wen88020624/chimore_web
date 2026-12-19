@@ -24,6 +24,20 @@
   min-width: 960px;
 }
 
+// 操作欄固定在右側，小螢幕不用橫向捲到底
+.table th:last-child,
+.table td:last-child {
+  position: sticky;
+  right: 0;
+  width: 148px;
+  background: var(--joy-palette-background-surface);
+  border-left: 1px solid var(--joy-palette-divider);
+}
+
+.table th:last-child {
+  z-index: 11;
+}
+
 .headerCell {
   display: flex;
   flex-direction: column;

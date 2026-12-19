@@ -16,10 +16,20 @@
   }
 }
 
+// 與留言表單並排時，資訊在上、地圖在下
+.officeStacked {
+  display: grid;
+  gap: 32px;
+  align-content: start;
+}
+
 .officeName {
-  color: vars.$text-color;
-  margin-bottom: 24px;
-  font-size: 22px;
+  margin: 0 0 24px;
+  font-family: vars.$font-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: vars.$primary-dark;
 }
 
 .details {
@@ -34,15 +44,14 @@
   }
 
   dt {
-    color: vars.$text-muted;
-    font-size: 14px;
+    color: vars.$text-secondary;
+    font-size: 16px;
     font-weight: 500;
   }
 
   dd {
     margin: 0;
-    color: vars.$text-secondary;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.7;
 
     a {

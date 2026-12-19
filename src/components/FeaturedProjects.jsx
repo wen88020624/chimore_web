@@ -1,11 +1,11 @@
 "use client";
 
 import useProjectData from "@hooks/use-project-data";
-import Typography from "@mui/joy/Typography";
+import { isInlineImage } from "@utils/project-view-utils";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./FeaturedProjects.module.scss";
-import { ArrowRightIcon } from "./icons";
+import { ArrowRightIcon, BuildingIcon } from "./icons";
 
 export default function FeaturedProjects({
   title = "精選案例",
@@ -18,9 +18,7 @@ export default function FeaturedProjects({
   if (loading && featuredProjects.length === 0) {
     return (
       <section className={`${styles.featuredSection} ${className}`.trim()}>
-        <Typography level="body-md" className={styles.loading}>
-          載入案例中...
-        </Typography>
+        <p className={styles.loading}>載入案例中...</p>
       </section>
     );
   }
@@ -38,16 +36,17 @@ export default function FeaturedProjects({
           className={index % 2 ? styles.caseRowFlip : styles.caseRow}
         >
           <div className={styles.caseImage}>
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              sizes="(max-width: 820px) 100vw, 50vw"
-              unoptimized={
-                project.image?.startsWith("data:") ||
-                project.image?.startsWith("blob:")
-              }
-            />
+            {project.image ? (
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 820px) 100vw, 560px"
+                unoptimized={isInlineImage(project.image)}
+              />
+            ) : (
+              <BuildingIcon size={64} />
+            )}
           </div>
           <div className={styles.caseText}>
             {project.status && (
@@ -61,7 +60,7 @@ export default function FeaturedProjects({
               <dl className={styles.caseFacts}>
                 {project.client && (
                   <>
-                    <dt>業主</dt>
+                    <dt>實施者</dt>
                     <dd>{project.client}</dd>
                   </>
                 )}

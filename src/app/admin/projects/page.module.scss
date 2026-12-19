@@ -26,6 +26,11 @@
   margin-bottom: 1.5rem;
 }
 
+.categoryDialog {
+  width: min(560px, calc(100vw - 2rem));
+  overflow: auto;
+}
+
 .toolbarActions {
   flex-wrap: wrap;
 }

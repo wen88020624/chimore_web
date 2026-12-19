@@ -1,12 +1,15 @@
 "use client";
 
-import { CircularImage, PageBanner, SectionTitle } from "@components";
-import Grid from "@mui/joy/Grid";
-import Typography from "@mui/joy/Typography";
-import { PLACEHOLDER_IMAGE } from "@utils/site-constants";
 import {
-  environmentPhotos,
+  CircularImage,
+  ContactCta,
+  PageBanner,
+  SectionTitle,
+} from "@components";
+import { FOUNDED_YEAR, OFFICES } from "@utils/site-constants";
+import {
   groupPhotos,
+  homeIntro,
   introPhilosophy,
   teamLeaders,
   teamMembers,
@@ -15,7 +18,41 @@ import {
 import Image from "next/image";
 import styles from "./page.module.scss";
 
+function PeopleSection({ title, people, imageSize, className }) {
+  if (people.length === 0) return null;
+
+  return (
+    <section className={className}>
+      <div className={styles.inner}>
+        <SectionTitle>{title}</SectionTitle>
+        <div className={styles.people}>
+          {people.map((person) => (
+            <article key={person.name} className={styles.profileCard}>
+              <CircularImage
+                src={person.image}
+                alt={person.name}
+                size={imageSize}
+              />
+              <h3 className={styles.profileName}>{person.name}</h3>
+              <p className={styles.profileTitle}>{person.title}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function IntroContent() {
+  const stats = [
+    {
+      label: "服務年資",
+      value: new Date().getFullYear() - FOUNDED_YEAR,
+      unit: "年",
+    },
+    ...teamStats,
+  ];
+
   return (
     <>
       <PageBanner
@@ -25,97 +62,84 @@ export default function IntroContent() {
         subtitle="2006 年成立於台北，專注都市計畫與都市更新的專業顧問團隊。"
       />
 
-      <section className={`${styles.section} ${styles.philosophySection}`}>
-        <SectionTitle>{introPhilosophy.title}</SectionTitle>
-        <p className={styles.centerText}>{introPhilosophy.description}</p>
-      </section>
-
       <section className={styles.section}>
-        <SectionTitle>專業團隊</SectionTitle>
-        <div className={styles.leadersRow}>
-          {teamLeaders.map((person) => (
-            <article key={person.name} className={styles.profileCard}>
-              <CircularImage src={person.image} alt={person.name} size={220} />
-              <Typography level="title-md">{person.name}</Typography>
-              <Typography level="body-sm" className={styles.profileTitle}>
-                {person.title}
-              </Typography>
-            </article>
-          ))}
+        <div className={styles.philosophy}>
+          <div>
+            <h2 className={styles.heading}>{introPhilosophy.title}</h2>
+            <p className={styles.text}>{introPhilosophy.description}</p>
+            <p className={styles.text}>
+              我們重視團隊協作與專業成長，透過跨領域合作與實務累積，持續提升服務品質。
+            </p>
+          </div>
+          <div className={styles.photo}>
+            <Image
+              src="/assets/office.jpg"
+              alt={`${OFFICES[0].name}內部`}
+              fill
+              sizes="(max-width: 820px) 100vw, 530px"
+            />
+          </div>
         </div>
       </section>
 
       <section className={styles.sectionAlt}>
-        <SectionTitle>專業人員</SectionTitle>
-        <Grid container spacing={4} className={styles.membersGrid}>
-          {teamMembers.map((person) => (
-            <Grid key={person.name} xs={6} md={3}>
-              <article className={styles.profileCard}>
-                <CircularImage
-                  src={person.image}
-                  alt={person.name}
-                  size={160}
-                />
-                <Typography level="title-sm">{person.name}</Typography>
-                <Typography level="body-xs" className={styles.profileTitle}>
-                  {person.title}
-                </Typography>
-              </article>
-            </Grid>
-          ))}
-        </Grid>
-      </section>
-
-      <section className={styles.section}>
-        <Typography className={styles.centerText}>
-          我們重視團隊協作與專業成長，透過跨領域合作與實務累積，持續提升服務品質。
-        </Typography>
-        <div className={styles.photoGrid}>
-          {groupPhotos.map((photo) => (
-            <div key={photo.id} className={styles.photoItem}>
-              <Image
-                src={PLACEHOLDER_IMAGE}
-                alt={photo.alt}
-                width={400}
-                height={260}
-                className={styles.rectImage}
-              />
-            </div>
-          ))}
+        <div className={styles.inner}>
+          <SectionTitle>公司概況</SectionTitle>
+          <dl className={styles.stats}>
+            {stats.map((stat) => (
+              <div key={stat.label} className={styles.statCard}>
+                <dt>{stat.label}</dt>
+                {/* 年資在建置時算出，跨年後可能與瀏覽器端不同 */}
+                <dd className={styles.statValue} suppressHydrationWarning>
+                  {stat.value}
+                  <span>{stat.unit}</span>
+                </dd>
+              </div>
+            ))}
+            {homeIntro.facts.map((fact) => (
+              <div key={fact.label} className={styles.statCard}>
+                <dt>{fact.label}</dt>
+                <dd className={styles.factValue}>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section className={styles.sectionAlt}>
-        <SectionTitle>實務數據</SectionTitle>
-        <div className={styles.statsGrid}>
-          {teamStats.map((stat) => (
-            <div key={stat.label} className={styles.statCard}>
-              <Typography className={styles.statValue}>
-                {stat.value}
-                <span>{stat.unit}</span>
-              </Typography>
-              <Typography level="body-sm">{stat.label}</Typography>
-            </div>
-          ))}
-        </div>
-      </section>
+      <PeopleSection
+        title="專業團隊"
+        people={teamLeaders}
+        imageSize={220}
+        className={styles.section}
+      />
+      <PeopleSection
+        title="團隊成員"
+        people={teamMembers}
+        imageSize={160}
+        className={styles.sectionAlt}
+      />
 
-      <section className={styles.section}>
-        <SectionTitle>奇模環境</SectionTitle>
-        <div className={styles.photoGrid}>
-          {environmentPhotos.map((photo) => (
-            <div key={photo.id} className={styles.photoItem}>
-              <Image
-                src={PLACEHOLDER_IMAGE}
-                alt={photo.alt}
-                width={400}
-                height={260}
-                className={styles.rectImage}
-              />
+      {groupPhotos.length > 0 && (
+        <section className={styles.section}>
+          <div className={styles.inner}>
+            <SectionTitle>團隊與環境</SectionTitle>
+            <div className={styles.photoGrid}>
+              {groupPhotos.map((photo) => (
+                <div key={photo.id} className={styles.photo}>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 820px) 50vw, 370px"
+                  />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
+
+      <ContactCta />
     </>
   );
 }

@@ -15,8 +15,8 @@ import Stack from "@mui/joy/Stack";
 import Textarea from "@mui/joy/Textarea";
 import Typography from "@mui/joy/Typography";
 import { createProject, updateProject } from "@redux/actions/project";
-import { projectRules } from "@utils/project-rules";
-import { useEffect } from "react";
+import { PROJECT_STATUSES, projectRules } from "@utils/project-rules";
+import { useEffect, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import styles from "./ProjectEditModal.module.scss";
 
@@ -59,10 +59,14 @@ export default function ProjectEditModal({
   project,
   categories,
   saving,
+  error,
   onClose,
+  onSaved,
 }) {
   const dispatch = useDispatch();
   const isEdit = Boolean(project?.id);
+  // idle → submitted（已送出）→ saving（儲存中），結束後依 error 決定是否關閉
+  const submitPhase = useRef("idle");
 
   const { control, handleSubmit, reset } = useForm({
     defaultValues: emptyValues,
@@ -70,16 +74,40 @@ export default function ProjectEditModal({
 
   useEffect(() => {
     if (open) {
+      submitPhase.current = "idle";
       reset(projectToFormValues(project));
     }
   }, [open, project, reset]);
+
+  // 儲存成功才關閉；失敗時留在原畫面，保留已輸入的內容
+  useEffect(() => {
+    if (submitPhase.current === "submitted" && saving) {
+      submitPhase.current = "saving";
+    } else if (submitPhase.current === "saving" && !saving) {
+      submitPhase.current = "idle";
+      if (!error) {
+        onSaved(isEdit ? "案例已更新" : "案例已新增");
+      }
+    }
+  }, [saving, error, isEdit, onSaved]);
 
   const categoryOptions = categories.map((category) => ({
     value: category.id,
     label: category.title,
   }));
 
+  const currentStatus = project?.status;
+  const statusOptions = [
+    { value: "", label: "未設定" },
+    ...PROJECT_STATUSES.map((status) => ({ value: status, label: status })),
+  ];
+  // 保留既有資料中不在清單內的狀態，避免編輯時被清掉
+  if (currentStatus && !PROJECT_STATUSES.includes(currentStatus)) {
+    statusOptions.push({ value: currentStatus, label: currentStatus });
+  }
+
   const onSubmit = (values) => {
+    submitPhase.current = "submitted";
     const { image, ...rest } = values;
     const payload = {
       ...rest,
@@ -92,21 +120,30 @@ export default function ProjectEditModal({
     } else {
       dispatch(createProject(payload));
     }
-    onClose();
+  };
+
+  const handleClose = () => {
+    if (!saving) {
+      onClose();
+    }
   };
 
   return (
-    <Modal open={open} onClose={onClose}>
+    <Modal open={open} onClose={handleClose}>
       <ModalDialog className={styles.dialog} size="lg">
         <ModalClose />
-        <Typography level="h4">{isEdit ? "編輯專案" : "新增專案"}</Typography>
+        <Typography level="h4">{isEdit ? "編輯案例" : "新增案例"}</Typography>
 
-        <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
+        <form
+          className={styles.form}
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+        >
           <FormField
             name="title"
             control={control}
             label="標題"
-            placeholder="專案標題"
+            placeholder="案例名稱"
             rules={projectRules.title}
           />
 
@@ -128,7 +165,7 @@ export default function ProjectEditModal({
                 <Textarea
                   {...field}
                   minRows={3}
-                  placeholder="專案描述"
+                  placeholder="案例說明"
                   value={field.value ?? ""}
                 />
               </FormControl>
@@ -142,31 +179,32 @@ export default function ProjectEditModal({
               name="client"
               control={control}
               label="實施者"
-              placeholder="例：苗栗縣政府"
+              placeholder="例：○○建設股份有限公司"
             />
             <FormField
               name="siteLocation"
               control={control}
               label="基地位置"
-              placeholder="例：全苗栗縣"
+              placeholder="例：新北市板橋區"
             />
             <FormField
               name="siteArea"
               control={control}
               label="基地面積"
-              placeholder="例：182,031.49公頃"
+              placeholder="例：1,250 平方公尺"
             />
             <FormField
               name="features"
               control={control}
-              label="專案特色"
-              placeholder="例：建置中"
+              label="計畫類型"
+              placeholder="例：事業計畫編撰"
             />
-            <FormField
+            <SelectField
               name="status"
               control={control}
               label="狀態"
-              placeholder="例：建置中"
+              placeholder="選擇狀態"
+              options={statusOptions}
             />
           </div>
 
@@ -184,11 +222,22 @@ export default function ProjectEditModal({
             )}
           />
 
+          {error && (
+            <Typography level="body-sm" color="danger" role="alert">
+              {error}
+            </Typography>
+          )}
+
           <Stack direction="row" spacing={1} className={styles.actions}>
             <Button type="submit" loading={saving}>
               儲存
             </Button>
-            <Button variant="outlined" color="neutral" onClick={onClose}>
+            <Button
+              variant="outlined"
+              color="neutral"
+              disabled={saving}
+              onClick={handleClose}
+            >
               取消
             </Button>
           </Stack>

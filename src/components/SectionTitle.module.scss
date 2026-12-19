@@ -1,13 +1,13 @@
 @use 'styles/variables.module.scss' as vars;
 
 .sectionTitle {
-  display: block;
   width: 100%;
-  text-align: center !important;
-  font-family: vars.$font-serif !important;
-  color: vars.$primary-dark !important;
-  font-size: clamp(26px, 3vw, 36px) !important;
-  font-weight: 700 !important;
+  margin: 0 0 40px;
+  text-align: center;
+  font-family: vars.$font-serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.4;
   letter-spacing: 0.1em;
-  margin-bottom: 40px;
+  color: vars.$primary-dark;
 }

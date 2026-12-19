@@ -1,12 +1,13 @@
 "use client";
 
 import { ArrowRightIcon, FeaturedProjects, Icon } from "@components";
+import { toTelHref } from "@utils/contact-links";
 import { OFFICES } from "@utils/site-constants";
 import {
   homeHero,
   homeIntro,
   quickNavLinks,
-  serviceIcons,
+  serviceSections,
 } from "@utils/site-data";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,10 +30,22 @@ export default function HomeContent() {
         <div className={styles.heroContent}>
           <p className={styles.heroKicker}>{homeHero.subline}</p>
           <h1 className={styles.heroHeadline}>{homeHero.headline}</h1>
-          <p className={styles.heroDescription}>{homeHero.description}</p>
-          <Link href={homeHero.ctaHref} className={styles.heroCta}>
-            {homeHero.ctaLabel} <ArrowRightIcon size={18} />
-          </Link>
+          <p className={styles.heroDescription}>
+            {homeHero.descriptionLines.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </p>
+          <div className={styles.heroCtas}>
+            {homeHero.ctas.map((cta) => (
+              <Link
+                key={cta.href}
+                href={cta.href}
+                className={cta.primary ? styles.heroCtaPrimary : styles.heroCta}
+              >
+                {cta.label} <ArrowRightIcon size={18} />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -100,13 +113,13 @@ export default function HomeContent() {
           <p>從上位計畫到單一基地，提供完整的規劃與審議服務</p>
         </div>
         <ul className={styles.serviceList}>
-          {serviceIcons.map((item) => (
-            <li key={item.label}>
-              <Link href="/service">
+          {serviceSections.map((item) => (
+            <li key={item.id}>
+              <Link href={`/service#${item.id}`}>
                 <span className={styles.serviceDisc}>
                   <Icon name={item.icon} size={30} />
                 </span>
-                {item.label}
+                {item.title}
               </Link>
             </li>
           ))}
@@ -130,13 +143,17 @@ export default function HomeContent() {
                 {office.phone && (
                   <>
                     <dt>電話</dt>
-                    <dd>{office.phone}</dd>
+                    <dd>
+                      <a href={toTelHref(office.phone)}>{office.phone}</a>
+                    </dd>
                   </>
                 )}
                 {office.email && (
                   <>
                     <dt>Email</dt>
-                    <dd>{office.email}</dd>
+                    <dd>
+                      <a href={`mailto:${office.email}`}>{office.email}</a>
+                    </dd>
                   </>
                 )}
               </dl>

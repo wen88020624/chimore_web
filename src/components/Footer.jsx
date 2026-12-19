@@ -24,15 +24,17 @@ export default function Footer() {
             </Link>
           ))}
         </nav>
-        <a
-          href={FACEBOOK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.social}
-        >
-          <FacebookIcon size={20} />
-          Facebook
-        </a>
+        {FACEBOOK_URL && (
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.social}
+          >
+            <FacebookIcon size={20} />
+            Facebook
+          </a>
+        )}
       </div>
     </footer>
   );

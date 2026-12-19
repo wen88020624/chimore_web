@@ -3,15 +3,10 @@
 import FormField from "@components/new-forms/form-field";
 import { useDispatch, useSelector } from "@hooks/use-redux";
 import Button from "@mui/joy/Button";
-import FormControl from "@mui/joy/FormControl";
-import FormHelperText from "@mui/joy/FormHelperText";
-import Textarea from "@mui/joy/Textarea";
-import Typography from "@mui/joy/Typography";
 import { submitContact } from "@redux/actions/contact";
 import { contactRules } from "@utils/contact-rules";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { Controller } from "react-hook-form";
 import styles from "./ContactUs.module.scss";
 
 export default function ContactUs() {
@@ -20,6 +15,7 @@ export default function ContactUs() {
   const { control, handleSubmit, reset } = useForm({
     defaultValues: {
       name: "",
+      phone: "",
       email: "",
       message: "",
     },
@@ -36,57 +32,56 @@ export default function ContactUs() {
   };
 
   return (
-    <div className={styles.contactSection}>
-      <Typography level="h2">線上留言</Typography>
-      <form className={styles.contactForm} onSubmit={handleSubmit(onSubmit)}>
+    <section className={styles.contactSection}>
+      <h2 className={styles.title}>線上留言</h2>
+      <form
+        className={styles.contactForm}
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+      >
         <FormField
           name="name"
           control={control}
           label="姓名"
-          placeholder="姓名"
+          autoComplete="name"
           rules={contactRules.name}
         />
-
+        <FormField
+          name="phone"
+          control={control}
+          label="電話（選填）"
+          type="tel"
+          autoComplete="tel"
+          rules={contactRules.phone}
+        />
         <FormField
           name="email"
           control={control}
           label="電子郵件"
           type="email"
-          placeholder="電子郵件"
+          autoComplete="email"
           rules={contactRules.email}
         />
-
-        <Controller
+        <FormField
           name="message"
           control={control}
+          label="訊息內容"
+          placeholder="例：基地位置、目前遇到的問題"
+          minRows={4}
           rules={contactRules.message}
-          render={({ field, fieldState }) => (
-            <FormControl error={!!fieldState.error}>
-              <Typography level="body-sm" sx={{ mb: 0.5 }}>
-                訊息內容
-              </Typography>
-              <Textarea
-                {...field}
-                minRows={4}
-                placeholder="訊息內容"
-                value={field.value ?? ""}
-              />
-              {fieldState.error && (
-                <FormHelperText>{fieldState.error.message}</FormHelperText>
-              )}
-            </FormControl>
-          )}
         />
 
-        <Button type="submit" loading={loading} className={styles.submitBtn}>
+        <Button type="submit" loading={loading}>
           送出
         </Button>
 
-        {success && (
-          <p className={styles.successMessage}>感謝您的訊息，我們已收到。</p>
-        )}
-        {error && <p className={styles.errorMessage}>{error}</p>}
+        <div aria-live="polite">
+          {success && (
+            <p className={styles.successMessage}>感謝您的訊息，我們已收到。</p>
+          )}
+          {error && <p className={styles.errorMessage}>{error}</p>}
+        </div>
       </form>
-    </div>
+    </section>
   );
 }

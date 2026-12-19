@@ -2,6 +2,7 @@ export { default as Header } from "./Header";
 export { default as Footer } from "./Footer";
 export { default as PageBanner } from "./PageBanner";
 export { default as ContactUs } from "./ContactUs";
+export { default as ContactCta } from "./ContactCta";
 export { default as CircularImage } from "./CircularImage";
 export { default as OfficeBlock } from "./OfficeBlock";
 export { default as SectionTitle } from "./SectionTitle";

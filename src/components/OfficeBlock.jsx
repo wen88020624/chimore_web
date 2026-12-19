@@ -1,29 +1,21 @@
-import Typography from "@mui/joy/Typography";
+import { toMapHref, toTelHref } from "@utils/contact-links";
 import GoogleMapEmbed from "./GoogleMapEmbed";
 import styles from "./OfficeBlock.module.scss";
 
-export default function OfficeBlock({ office }) {
+export default function OfficeBlock({ office, stacked = false }) {
+  const mapQuery = office.mapQuery || office.address;
+
   return (
-    <section className={styles.officeBlock}>
-      <div className={styles.info}>
-        <Typography level="h3" className={styles.officeName}>
-          {office.name}
-        </Typography>
+    <section className={stacked ? styles.officeStacked : styles.officeBlock}>
+      <div>
+        <h2 className={styles.officeName}>{office.name}</h2>
         <dl className={styles.details}>
-          <div>
-            <dt>地址</dt>
-            <dd>{office.address}</dd>
-          </div>
           {office.phone && (
             <div>
               <dt>電話</dt>
-              <dd>{office.phone}</dd>
-            </div>
-          )}
-          {office.fax && (
-            <div>
-              <dt>傳真</dt>
-              <dd>{office.fax}</dd>
+              <dd>
+                <a href={toTelHref(office.phone)}>{office.phone}</a>
+              </dd>
             </div>
           )}
           {office.email && (
@@ -34,12 +26,29 @@ export default function OfficeBlock({ office }) {
               </dd>
             </div>
           )}
+          {office.fax && (
+            <div>
+              <dt>傳真</dt>
+              <dd>{office.fax}</dd>
+            </div>
+          )}
+          <div>
+            <dt>地址</dt>
+            <dd>
+              {office.address}
+              <br />
+              <a
+                href={toMapHref(mapQuery)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                在 Google 地圖開啟
+              </a>
+            </dd>
+          </div>
         </dl>
       </div>
-      <GoogleMapEmbed
-        query={office.mapQuery || office.address}
-        title={`${office.name}地圖`}
-      />
+      <GoogleMapEmbed query={mapQuery} title={`${office.name}地圖`} />
     </section>
   );
 }

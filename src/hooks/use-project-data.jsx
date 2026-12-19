@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "@hooks/use-redux";
 import { fetchProjectData } from "@redux/actions/project";
 import {
   buildFeaturedProjects,
-  buildProjectCategories,
+  buildProjectList,
 } from "@utils/project-view-utils";
 import { useEffect, useMemo } from "react";
 
@@ -23,8 +23,8 @@ export default function useProjectData() {
     [projects],
   );
 
-  const projectCategories = useMemo(
-    () => buildProjectCategories(categories, projects),
+  const projectList = useMemo(
+    () => buildProjectList(categories, projects),
     [categories, projects],
   );
 
@@ -32,7 +32,7 @@ export default function useProjectData() {
     categories,
     projects,
     featuredProjects,
-    projectCategories,
+    projectList,
     loading,
     error,
     refresh: () => dispatch(fetchProjectData()),

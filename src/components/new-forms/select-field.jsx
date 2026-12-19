@@ -21,7 +21,10 @@ export default function SelectField({
       control={control}
       rules={rules}
       render={({ field, fieldState }) => (
-        <FormControl error={!!fieldState.error}>
+        <FormControl
+          error={!!fieldState.error}
+          required={Boolean(rules?.required)}
+        >
           {label && <FormLabel>{label}</FormLabel>}
           <Select
             placeholder={placeholder}

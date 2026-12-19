@@ -9,6 +9,12 @@ export const contactRules = {
       message: "請輸入有效的電子郵件地址",
     },
   },
+  phone: {
+    pattern: {
+      value: /^[\d\s()+#-]{6,}$/,
+      message: "請輸入有效的電話號碼",
+    },
+  },
   message: {
     required: "請輸入訊息內容",
   },

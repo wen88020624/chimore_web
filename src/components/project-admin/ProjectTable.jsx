@@ -3,7 +3,6 @@
 import { useDispatch } from "@hooks/use-redux";
 import Button from "@mui/joy/Button";
 import Chip from "@mui/joy/Chip";
-import IconButton from "@mui/joy/IconButton";
 import Input from "@mui/joy/Input";
 import Option from "@mui/joy/Option";
 import Select from "@mui/joy/Select";
@@ -21,6 +20,7 @@ import {
   getNextSortDirection,
   sortProjects,
 } from "@utils/project-table-utils";
+import { getUniqueValues } from "@utils/project-view-utils";
 import { useMemo, useState } from "react";
 import styles from "./ProjectTable.module.scss";
 
@@ -59,6 +59,11 @@ export default function ProjectTable({ projects, categories, onEdit, saving }) {
       })),
     ],
     [categories],
+  );
+
+  const statusFilterOptions = useMemo(
+    () => getUniqueValues(projects.map((project) => project.status)),
+    [projects],
   );
 
   const displayedProjects = useMemo(() => {
@@ -184,14 +189,21 @@ export default function ProjectTable({ projects, categories, onEdit, saving }) {
                     )}
 
                     {column.key === "status" && (
-                      <Input
+                      <Select
                         size="sm"
-                        placeholder="篩選狀態"
-                        value={filters.status}
-                        onChange={(event) =>
-                          handleFilterChange("status", event.target.value)
+                        placeholder="全部狀態"
+                        value={filters.status || null}
+                        onChange={(_, value) =>
+                          handleFilterChange("status", value || "")
                         }
-                      />
+                      >
+                        <Option value="">全部狀態</Option>
+                        {statusFilterOptions.map((status) => (
+                          <Option key={status} value={status}>
+                            {status}
+                          </Option>
+                        ))}
+                      </Select>
                     )}
 
                     {column.key === "isFeatured" && (
@@ -226,8 +238,8 @@ export default function ProjectTable({ projects, categories, onEdit, saving }) {
                 <td colSpan={6}>
                   <Typography level="body-md" className={styles.empty}>
                     {projects.length === 0
-                      ? "尚無專案資料"
-                      : "沒有符合篩選條件的專案"}
+                      ? "尚無案例資料"
+                      : "沒有符合篩選條件的案例"}
                   </Typography>
                 </td>
               </tr>
@@ -243,13 +255,9 @@ export default function ProjectTable({ projects, categories, onEdit, saving }) {
                   <td>{project.client || "—"}</td>
                   <td>{project.status || "—"}</td>
                   <td>
-                    {project.isFeatured ? (
+                    {project.isFeatured && (
                       <Chip size="sm" color="success" variant="soft">
                         精選
-                      </Chip>
-                    ) : (
-                      <Chip size="sm" color="neutral" variant="outlined">
-                        —
                       </Chip>
                     )}
                   </td>
@@ -262,15 +270,15 @@ export default function ProjectTable({ projects, categories, onEdit, saving }) {
                       >
                         編輯
                       </Button>
-                      <IconButton
+                      <Button
                         size="sm"
                         color="danger"
                         variant="outlined"
                         disabled={saving}
                         onClick={() => handleDelete(project)}
                       >
-                        刪
-                      </IconButton>
+                        刪除
+                      </Button>
                     </div>
                   </td>
                 </tr>

@@ -1,9 +1,7 @@
 "use client";
 
-import { CircularImage, Icon, PageBanner, SectionTitle } from "@components";
-import Typography from "@mui/joy/Typography";
-import { PLACEHOLDER_IMAGE } from "@utils/site-constants";
-import { serviceIcons, serviceSections } from "@utils/site-data";
+import { ContactCta, Icon, PageBanner } from "@components";
+import { serviceSections } from "@utils/site-data";
 import styles from "./page.module.scss";
 
 export default function ServiceContent() {
@@ -16,62 +14,45 @@ export default function ServiceContent() {
         subtitle="從前期評估、計畫編撰到審議協助，提供完整的顧問服務。"
       />
 
-      <section className={styles.iconSection}>
-        <div className={styles.iconGrid}>
-          {serviceIcons.map((item) => (
-            <article key={item.label} className={styles.iconCard}>
-              <div className={styles.iconCircle}>
-                <Icon name={item.icon} size={36} />
-              </div>
-              <Typography level="body-md">{item.label}</Typography>
-            </article>
+      <nav aria-label="服務項目" className={styles.iconNav}>
+        <ul className={styles.iconGrid}>
+          {serviceSections.map((section) => (
+            <li key={section.id}>
+              <a href={`#${section.id}`} className={styles.iconLink}>
+                <span className={styles.iconCircle}>
+                  <Icon name={section.icon} size={32} />
+                </span>
+                {section.title}
+              </a>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </nav>
 
-      {serviceSections.map((section) => (
-        <section
-          key={section.title}
-          className={`${styles.alternateSection} ${
-            section.imagePosition === "left"
-              ? styles.imageLeft
-              : styles.imageRight
-          }`}
-        >
-          {section.imagePosition === "left" && (
-            <CircularImage
-              src={PLACEHOLDER_IMAGE}
-              alt={section.title}
-              size={300}
-            />
-          )}
-          <div className={styles.sectionContent}>
-            <Typography level="h3" className={styles.sectionHeading}>
+      <div className={styles.sections}>
+        {serviceSections.map((section) => (
+          <section
+            key={section.id}
+            id={section.id}
+            className={styles.serviceRow}
+          >
+            <h2 className={styles.serviceTitle}>
+              <Icon name={section.icon} size={30} />
               {section.title}
-            </Typography>
+            </h2>
             <ul className={styles.serviceList}>
               {section.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </div>
-          {section.imagePosition === "right" && (
-            <CircularImage
-              src={PLACEHOLDER_IMAGE}
-              alt={section.title}
-              size={300}
-            />
-          )}
-        </section>
-      ))}
+          </section>
+        ))}
+      </div>
 
-      <section className={styles.closingSection}>
-        <SectionTitle>服務承諾</SectionTitle>
-        <p className={styles.closingText}>
-          奇模提供從前期評估、計畫編撰到審議協助的完整顧問服務，
-          以務實的專業能力協助客戶穩健推進每一項都市計畫與都更專案。
-        </p>
-      </section>
+      <ContactCta
+        title="從前期評估到審議通過，陪您穩健推進"
+        description="想了解您的基地適合哪一項服務，歡迎與我們聯繫。"
+      />
     </>
   );
 }

@@ -1,8 +1,11 @@
 "use client";
 
 import { ContactUs, FacebookLink, OfficeBlock, PageBanner } from "@components";
-import Typography from "@mui/joy/Typography";
-import { OFFICES } from "@utils/site-constants";
+import {
+  FACEBOOK_URL,
+  IS_CONTACT_FORM_ENABLED,
+  OFFICES,
+} from "@utils/site-constants";
 import styles from "./page.module.scss";
 
 export default function ContactContent() {
@@ -12,23 +15,32 @@ export default function ContactContent() {
         src="/assets/contactUsBanner.jpg"
         alt="聯絡我們"
         title="聯絡我們"
-        subtitle="有都市計畫或都更的問題，歡迎留言，我們會盡快回覆。"
+        subtitle={
+          IS_CONTACT_FORM_ENABLED
+            ? "有都市計畫或都更的問題，歡迎留言，我們會盡快回覆。"
+            : "有都市計畫或都更的問題，歡迎與我們聯繫。"
+        }
       />
 
-      {OFFICES.map((office) => (
-        <OfficeBlock key={office.id} office={office} />
-      ))}
+      <div className={IS_CONTACT_FORM_ENABLED ? styles.withForm : undefined}>
+        <div>
+          {OFFICES.map((office) => (
+            <OfficeBlock
+              key={office.id}
+              office={office}
+              stacked={IS_CONTACT_FORM_ENABLED}
+            />
+          ))}
+        </div>
+        {IS_CONTACT_FORM_ENABLED && <ContactUs />}
+      </div>
 
-      <section className={styles.socialSection}>
-        <Typography level="h3" className={styles.socialTitle}>
-          追蹤我們
-        </Typography>
-        <FacebookLink />
-      </section>
-
-      <section className={styles.formSection}>
-        <ContactUs />
-      </section>
+      {FACEBOOK_URL && (
+        <section className={styles.socialSection}>
+          <h2 className={styles.socialTitle}>追蹤我們</h2>
+          <FacebookLink />
+        </section>
+      )}
     </>
   );
 }

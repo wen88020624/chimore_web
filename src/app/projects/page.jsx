@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import ProjectsContent from "./content";
 
 export const metadata = {
@@ -6,5 +7,9 @@ export const metadata = {
 };
 
 export default function ProjectsPage() {
-  return <ProjectsContent />;
+  return (
+    <Suspense>
+      <ProjectsContent />
+    </Suspense>
+  );
 }

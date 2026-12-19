@@ -1,18 +1,19 @@
 import { getSeedData } from "./project-seed-data";
 
-const STORAGE_KEY = "chimore_projects_v2";
+const STORAGE_KEY = "chimore_projects_v3";
+const PREVIOUS_STORAGE_KEY = "chimore_projects_v2";
 
 function isBrowser() {
   return typeof window !== "undefined";
 }
 
-function readStorage() {
+function readStorage(key = STORAGE_KEY) {
   if (!isBrowser()) {
     return null;
   }
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(key);
     if (!raw) {
       return null;
     }
@@ -27,8 +28,31 @@ function writeStorage(data) {
     return;
   }
 
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    throw new Error("瀏覽器儲存空間不足，請改用較小的圖片");
+  }
   window.dispatchEvent(new CustomEvent("chimore-projects-updated"));
+}
+
+// 從舊版資料升級：沒編輯過的預設案例換成新內容，使用者改過或新增的保留
+function migratePreviousData() {
+  const previous = readStorage(PREVIOUS_STORAGE_KEY);
+  if (!previous?.categories || !previous?.projects) {
+    return null;
+  }
+
+  const seedById = new Map(
+    getSeedData().projects.map((project) => [project.id, project]),
+  );
+
+  return {
+    categories: previous.categories,
+    projects: previous.projects.map((project) =>
+      project.updatedAt ? project : (seedById.get(project.id) ?? project),
+    ),
+  };
 }
 
 function ensureStorage() {
@@ -37,9 +61,9 @@ function ensureStorage() {
     return existing;
   }
 
-  const seed = getSeedData();
-  writeStorage(seed);
-  return seed;
+  const data = migratePreviousData() ?? getSeedData();
+  writeStorage(data);
+  return data;
 }
 
 export function loadProjectData() {

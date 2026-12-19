@@ -2,61 +2,182 @@
 
 .listSection {
   padding: 48px 24px 96px;
-  background: vars.$white;
 }
 
-.categoryGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 48px 64px;
-  max-width: vars.$max-width;
+.inner {
+  max-width: calc(#{vars.$max-width} - 48px);
   margin: 0 auto;
+}
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 40px;
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding-bottom: 24px;
+}
+
+.cityFilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+
+  legend {
+    float: left;
+    margin-right: 4px;
+    color: vars.$text-secondary;
+  }
+
+  button {
+    min-height: 40px;
+    padding: 4px 18px;
+    border: 1px solid vars.$border-color;
+    border-radius: 999px;
+    background: vars.$white;
+    font: inherit;
+    color: vars.$text-color;
+    cursor: pointer;
+
+    &:hover {
+      border-color: vars.$primary-color;
+    }
+
+    &[aria-pressed='true'] {
+      border-color: vars.$primary-color;
+      background: vars.$primary-color;
+      color: vars.$white;
+    }
   }
 }
 
-.categoryColumn {
-  padding: 0 8px;
+.typeFilter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: vars.$text-secondary;
+
+  select {
+    min-height: 40px;
+    padding: 4px 12px;
+    border: 1px solid vars.$border-color;
+    border-radius: vars.$border-radius;
+    background: vars.$white;
+    font: inherit;
+    color: vars.$text-color;
+  }
 }
 
-.categoryTitle {
-  color: vars.$text-color;
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid vars.$primary-color;
+.count {
+  margin: 0 0 0 auto;
+  color: vars.$text-secondary;
 }
 
 .projectList {
-  padding-left: 20px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid vars.$border-color;
 
   li {
-    padding: 10px 0;
-    color: vars.$text-secondary;
-    font-size: 14px;
-    line-height: 1.7;
+    border-bottom: 1px solid vars.$border-color;
   }
 }
 
 .projectLink {
-  color: vars.$text-secondary;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 8px;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: background 0.2s ease;
 
   &:hover {
-    color: vars.$primary-color;
-    text-decoration: underline;
+    background: vars.$band-bg;
   }
 }
 
-.loading {
+.thumb {
+  position: relative;
+  flex: 0 0 148px;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: vars.$primary-light;
+  color: vars.$primary-color;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.projectText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.status {
+  padding: 1px 12px;
+  border-radius: 999px;
+  background: vars.$primary-light;
+  font-size: 14px;
+  font-weight: 500;
+  color: vars.$primary-dark;
+}
+
+.projectTitle {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.projectMeta {
+  font-size: 15px;
+  color: vars.$text-secondary;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: vars.$primary-color;
+}
+
+.message {
+  padding: 48px 0;
   text-align: center;
   color: vars.$text-secondary;
-  max-width: vars.$max-width;
-  margin: 0 auto;
+}
+
+.clearButton {
+  margin-top: 12px;
+  padding: 8px 20px;
+  border: 1px solid vars.$primary-color;
+  background: vars.$white;
+  font: inherit;
+  color: vars.$primary-color;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .count {
+    margin-left: 0;
+  }
+
+  .projectLink {
+    gap: 16px;
+    padding-inline: 0;
+  }
+
+  .thumb {
+    flex-basis: 92px;
+  }
+
+  .projectTitle {
+    font-size: 17px;
+  }
 }

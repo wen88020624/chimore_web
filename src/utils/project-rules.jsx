@@ -18,3 +18,12 @@ export const categoryRules = {
     required: "請輸入分類名稱",
   },
 };
+
+export const PROJECT_STATUSES = [
+  "評估中",
+  "規劃中",
+  "執行中",
+  "審議中",
+  "審議通過",
+  "已完成",
+];
