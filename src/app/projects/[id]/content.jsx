@@ -1,55 +1,86 @@
 "use client";
 
-import { ArrowRightIcon, ContactCta, PageBanner } from "@components";
+import {
+  ArrowRightIcon,
+  CaseSource,
+  ContactCta,
+  PageBanner,
+} from "@components";
+import useProjectData from "@hooks/use-project-data";
 import { useDispatch, useSelector } from "@hooks/use-redux";
+import { clearSelectedProject, fetchProjectById } from "@redux/actions/project";
 import {
-  clearSelectedProject,
-  fetchProjectById,
-  fetchProjectData,
-} from "@redux/actions/project";
-import {
-  buildProjectList,
+  PROGRESS_STEPS,
   getCategoryTitle,
+  getCity,
+  getProgressIndex,
   hasValue,
-  isInlineImage,
+  isLocalImage,
 } from "@utils/project-view-utils";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import styles from "./page.module.scss";
 
 const DETAIL_FIELDS = [
-  { key: "status", label: "狀態" },
   { key: "client", label: "實施者" },
   { key: "siteLocation", label: "基地位置" },
   { key: "siteArea", label: "基地面積" },
   { key: "features", label: "計畫類型" },
 ];
 
-export default function ProjectDetailContent({ projectId }) {
+// 「施工中」「已核定」與階段名稱同義，不重複顯示；「審議通過」「待核定」才列出
+function isInformative(status, label) {
+  return status.replace(/^已|中$/g, "") !== label;
+}
+
+function ProgressBar({ project }) {
+  const current = getProgressIndex(project);
+  if (current < 0) return null;
+
+  return (
+    <section className={styles.progress}>
+      <h2>案件進度</h2>
+      <ol>
+        {PROGRESS_STEPS.map((step, index) => (
+          <li
+            key={step.label}
+            className={index <= current ? styles.stepDone : undefined}
+            aria-current={index === current ? "step" : undefined}
+          >
+            {step.label}
+            {index === current && isInformative(project.status, step.label) && (
+              <span>{project.status}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export default function ProjectDetailContent({
+  projectId,
+  initialProject,
+  initialData,
+}) {
   const dispatch = useDispatch();
-  const {
-    categories,
-    projects,
-    selectedProject,
-    selectedProjectLoading,
-    selectedProjectError,
-  } = useSelector((state) => state.project);
+  const { selectedProject: storedProject, selectedProjectError } = useSelector(
+    (state) => state.project,
+  );
+  const { categories, projectList } = useProjectData(initialData);
+  // 換到另一個案例的瞬間 store 仍是舊資料，需比對 id
+  const selectedProject =
+    storedProject?.id === projectId ? storedProject : initialProject;
 
   useEffect(() => {
-    dispatch(fetchProjectData());
     dispatch(fetchProjectById(projectId));
     return () => {
       dispatch(clearSelectedProject());
     };
   }, [dispatch, projectId]);
 
-  const projectList = useMemo(
-    () => buildProjectList(categories, projects),
-    [categories, projects],
-  );
-
-  if (selectedProjectError) {
+  if (selectedProjectError && !selectedProject) {
     return (
       <div className={styles.notFound}>
         <h1>找不到這個案例</h1>
@@ -61,7 +92,7 @@ export default function ProjectDetailContent({ projectId }) {
     );
   }
 
-  if (selectedProjectLoading || !selectedProject) {
+  if (!selectedProject) {
     return <p className={styles.loading}>載入案例中...</p>;
   }
 
@@ -69,9 +100,12 @@ export default function ProjectDetailContent({ projectId }) {
     categories,
     selectedProject.categoryId,
   );
-  const fields = DETAIL_FIELDS.filter((field) =>
-    hasValue(selectedProject[field.key]),
-  );
+  // 自訂狀態無法顯示在進度條時，改列在案例資訊
+  const isCustomStatus = getProgressIndex(selectedProject) < 0;
+  const fields = [
+    ...(isCustomStatus ? [{ key: "status", label: "狀態" }] : []),
+    ...DETAIL_FIELDS,
+  ].filter((field) => hasValue(selectedProject[field.key]));
   const index = projectList.findIndex((item) => item.id === projectId);
   const previous = index > 0 ? projectList[index - 1] : null;
   const next = index >= 0 ? projectList[index + 1] : null;
@@ -81,9 +115,13 @@ export default function ProjectDetailContent({ projectId }) {
       <PageBanner
         src="/assets/projectsBanner.jpg"
         title={selectedProject.title}
-        subtitle={categoryTitle}
+        subtitle={selectedProject.siteLocation || categoryTitle}
+        isLongTitle
         crumbs={[{ href: "/projects", label: "案例實績" }]}
+        currentLabel="案例內容"
       />
+
+      <ProgressBar project={selectedProject} />
 
       <article
         className={selectedProject.image ? styles.detail : styles.detailNoImage}
@@ -96,7 +134,7 @@ export default function ProjectDetailContent({ projectId }) {
               width={842}
               height={635}
               sizes="(max-width: 820px) 100vw, 620px"
-              unoptimized={isInlineImage(selectedProject.image)}
+              unoptimized={!isLocalImage(selectedProject.image)}
             />
           </div>
         )}
@@ -122,6 +160,8 @@ export default function ProjectDetailContent({ projectId }) {
               <p>{selectedProject.description}</p>
             </section>
           )}
+
+          {getCity(selectedProject.siteLocation) === "台北市" && <CaseSource />}
         </div>
       </article>
 

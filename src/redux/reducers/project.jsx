@@ -18,6 +18,9 @@ import {
   FETCH_PROJECT_DATA,
   FETCH_PROJECT_DATA_FAILURE,
   FETCH_PROJECT_DATA_SUCCESS,
+  IMPORT_PROJECTS,
+  IMPORT_PROJECTS_FAILURE,
+  IMPORT_PROJECTS_SUCCESS,
   RESET_PROJECT_DATA,
   RESET_PROJECT_DATA_FAILURE,
   RESET_PROJECT_DATA_SUCCESS,
@@ -38,6 +41,7 @@ const initialState = {
   selectedProjectLoading: false,
   error: null,
   selectedProjectError: null,
+  importResult: null,
 };
 
 export default function projectReducer(state, action) {
@@ -95,7 +99,13 @@ export default function projectReducer(state, action) {
     case UPDATE_CATEGORY:
     case DELETE_CATEGORY:
     case RESET_PROJECT_DATA:
-      return { ...currentState, saving: true, error: null };
+    case IMPORT_PROJECTS:
+      return {
+        ...currentState,
+        saving: true,
+        error: null,
+        importResult: null,
+      };
 
     case CREATE_PROJECT_SUCCESS:
     case UPDATE_PROJECT_SUCCESS:
@@ -120,6 +130,16 @@ export default function projectReducer(state, action) {
         error: null,
       };
 
+    case IMPORT_PROJECTS_SUCCESS:
+      return {
+        ...currentState,
+        saving: false,
+        categories: action.payload.categories,
+        projects: action.payload.projects,
+        importResult: action.payload.importResult,
+        error: null,
+      };
+
     case CREATE_PROJECT_FAILURE:
     case UPDATE_PROJECT_FAILURE:
     case DELETE_PROJECT_FAILURE:
@@ -127,6 +147,7 @@ export default function projectReducer(state, action) {
     case UPDATE_CATEGORY_FAILURE:
     case DELETE_CATEGORY_FAILURE:
     case RESET_PROJECT_DATA_FAILURE:
+    case IMPORT_PROJECTS_FAILURE:
       return { ...currentState, saving: false, error: action.error };
 
     default:

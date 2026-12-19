@@ -1,0 +1,44 @@
+@use 'styles/variables.module.scss' as vars;
+
+.section {
+  padding: 88px 24px;
+  background: vars.$band-bg;
+
+  @media (max-width: 520px) {
+    padding-block: 56px;
+  }
+}
+
+.inner {
+  max-width: calc(#{vars.$max-width} - 48px);
+  margin: 0 auto;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 0 24px;
+
+  @media (min-width: 821px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid vars.$border-color;
+    font-weight: 500;
+  }
+
+  span {
+    flex-shrink: 0;
+    font-weight: 400;
+    color: vars.$text-secondary;
+  }
+}

@@ -1,5 +1,6 @@
-.dialog {
-  max-width: 640px;
+// 重複選擇器以蓋過 Joy 的預設寬度
+.dialog.dialog {
+  max-width: 720px;
   width: calc(100vw - 2rem);
   max-height: calc(100vh - 2rem);
   overflow: auto;

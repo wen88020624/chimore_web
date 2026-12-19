@@ -16,6 +16,6 @@
     "lineWidth": 80
   },
   "files": {
-    "ignore": ["node_modules", ".next", "public"]
+    "ignore": ["node_modules", ".next", "public", "src/vendor"]
   }
 }

@@ -1,7 +1,7 @@
 @use 'styles/variables.module.scss' as vars;
 
 .listSection {
-  padding: 48px 24px 96px;
+  padding: 48px 24px 72px;
 }
 
 .inner {
@@ -17,7 +17,7 @@
   padding-bottom: 24px;
 }
 
-.cityFilter {
+.phaseFilter {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -52,7 +52,7 @@
   }
 }
 
-.typeFilter {
+.selectFilter {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -74,6 +74,30 @@
   color: vars.$text-secondary;
 }
 
+.group + .group {
+  margin-top: 48px;
+}
+
+.groupTitle {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: vars.$font-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: vars.$primary-dark;
+
+  span {
+    font-family: vars.$font-sans;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: vars.$text-secondary;
+  }
+}
+
 .projectList {
   margin: 0;
   padding: 0;
@@ -88,8 +112,8 @@
 .projectLink {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding: 20px 8px;
+  gap: 24px;
+  padding: 16px 8px;
   text-decoration: none;
   transition: background 0.2s ease;
 
@@ -100,7 +124,7 @@
 
 .thumb {
   position: relative;
-  flex: 0 0 148px;
+  flex: 0 0 120px;
   aspect-ratio: 4 / 3;
   display: grid;
   place-items: center;
@@ -111,6 +135,14 @@
   img {
     object-fit: cover;
   }
+}
+
+.district {
+  font-family: vars.$font-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: vars.$primary-dark;
 }
 
 .projectText {
@@ -138,6 +170,9 @@
 }
 
 .projectMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
   font-size: 15px;
   color: vars.$text-secondary;
 }
@@ -164,6 +199,28 @@
 }
 
 @media (max-width: 600px) {
+  // 進度一行，地區與類型並排一行
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .phaseFilter,
+  .count {
+    grid-column: 1 / -1;
+  }
+
+  .selectFilter {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+
+    select {
+      width: 100%;
+    }
+  }
+
   .count {
     margin-left: 0;
   }
@@ -175,6 +232,10 @@
 
   .thumb {
     flex-basis: 92px;
+  }
+
+  .district {
+    font-size: 18px;
   }
 
   .projectTitle {

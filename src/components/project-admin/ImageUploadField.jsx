@@ -1,9 +1,11 @@
 "use client";
 
+import Button from "@mui/joy/Button";
 import FormControl from "@mui/joy/FormControl";
 import FormHelperText from "@mui/joy/FormHelperText";
 import FormLabel from "@mui/joy/FormLabel";
 import Typography from "@mui/joy/Typography";
+import { isLocalImage } from "@utils/project-view-utils";
 import Image from "next/image";
 import { Controller } from "react-hook-form";
 import styles from "./ImageUploadField.module.scss";
@@ -39,12 +41,20 @@ export default function ImageUploadField({
         return (
           <FormControl error={!!fieldState.error}>
             {label && <FormLabel>{label}</FormLabel>}
-            <input
-              type="file"
-              accept="image/*"
-              className={styles.fileInput}
-              onChange={handleChange}
-            />
+            <Button
+              component="label"
+              size="sm"
+              variant="outlined"
+              className={styles.fileButton}
+            >
+              {preview ? "更換圖片" : "選擇圖片"}
+              <input
+                type="file"
+                accept="image/*"
+                className={styles.fileInput}
+                onChange={handleChange}
+              />
+            </Button>
             {preview && (
               <div className={styles.previewWrap}>
                 <Image
@@ -53,9 +63,7 @@ export default function ImageUploadField({
                   width={240}
                   height={160}
                   className={styles.previewImage}
-                  unoptimized={
-                    preview.startsWith("blob:") || preview.startsWith("data:")
-                  }
+                  unoptimized={!isLocalImage(preview)}
                 />
               </div>
             )}

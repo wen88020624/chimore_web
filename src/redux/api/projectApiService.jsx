@@ -6,7 +6,7 @@ import {
   toApiProjectPayload,
   unwrapList,
 } from "@utils/project-normalize";
-import { generateId, resolveProjectImage } from "@utils/project-storage";
+import { resolveProjectImage } from "@utils/project-storage";
 
 async function fetchCollections() {
   const [categoriesResponse, projectsResponse] = await Promise.all([
@@ -38,7 +38,6 @@ export async function createProject(payload) {
   await fetchProjectApi(API.PROJECTS, {
     method: "POST",
     body: JSON.stringify({
-      id: generateId("project"),
       ...toApiProjectPayload(rest),
       imageUrl: image,
       sortOrder: collections.projects.length + 1,
@@ -76,7 +75,6 @@ export async function createCategory(payload) {
   await fetchProjectApi(API.PROJECT_CATEGORIES, {
     method: "POST",
     body: JSON.stringify({
-      id: generateId("cat"),
       title: payload.title,
       sortOrder: collections.categories.length + 1,
     }),

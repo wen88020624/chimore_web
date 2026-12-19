@@ -9,6 +9,8 @@ export default function PageBanner({
   title,
   subtitle,
   crumbs = [],
+  isLongTitle = false,
+  currentLabel = title,
 }) {
   return (
     <section className={styles.pageBanner}>
@@ -27,9 +29,13 @@ export default function PageBanner({
               </span>
             ))}
             {" / "}
-            <span aria-current="page">{title}</span>
+            <span aria-current="page">{currentLabel}</span>
           </nav>
-          <h1 className={styles.pageBannerTitle}>{title}</h1>
+          <h1
+            className={isLongTitle ? styles.longTitle : styles.pageBannerTitle}
+          >
+            {title}
+          </h1>
           {subtitle && <p className={styles.pageBannerSubtitle}>{subtitle}</p>}
         </div>
         <div className={styles.photo}>

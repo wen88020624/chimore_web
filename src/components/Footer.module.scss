@@ -1,48 +1,62 @@
 @use 'styles/variables.module.scss' as vars;
 
 .siteFooter {
+  padding: 40px 24px 24px;
   background: vars.$footer-bg;
   color: vars.$footer-text;
   border-top: 1px solid vars.$border-color;
+  font-size: 15px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    text-decoration: none;
+
+    &:hover {
+      color: vars.$primary-dark;
+      text-decoration: underline;
+    }
+  }
 }
 
 .footerInner {
-  max-width: vars.$max-width;
+  max-width: calc(#{vars.$max-width} - 48px);
   margin: 0 auto;
-  padding: 40px 24px;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 16px 32px;
-  font-size: 14px;
+  gap: 16px 48px;
 }
 
-.copyright {
+.name {
   margin: 0;
+  font-family: vars.$font-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: vars.$text-color;
+}
+
+.office {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-style: normal;
 }
 
 .footerNav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
-
-  a {
-    text-decoration: none;
-
-    &:hover {
-      color: vars.$primary-dark;
-    }
-  }
+  gap: 0 24px;
 }
 
-.social {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-
-  &:hover {
-    color: vars.$primary-dark;
-  }
+.copyright {
+  max-width: calc(#{vars.$max-width} - 48px);
+  margin: 20px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid vars.$border-color;
+  font-size: 14px;
 }

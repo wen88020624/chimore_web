@@ -1,7 +1,14 @@
 "use client";
 
-import { ContactCta, Icon, PageBanner } from "@components";
-import { serviceSections } from "@utils/site-data";
+import {
+  ArrowRightIcon,
+  ContactCta,
+  Icon,
+  PageBanner,
+  SectionTitle,
+} from "@components";
+import { faqs, renewalSteps, serviceSections } from "@utils/site-data";
+import Link from "next/link";
 import styles from "./page.module.scss";
 
 export default function ServiceContent() {
@@ -9,7 +16,6 @@ export default function ServiceContent() {
     <>
       <PageBanner
         src="/assets/serviceBanner.jpg"
-        alt="服務項目"
         title="服務項目"
         subtitle="從前期評估、計畫編撰到審議協助，提供完整的顧問服務。"
       />
@@ -45,9 +51,45 @@ export default function ServiceContent() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            {section.link && (
+              <Link href={section.link.href} className={styles.caseLink}>
+                {section.link.label} <ArrowRightIcon size={18} />
+              </Link>
+            )}
           </section>
         ))}
       </div>
+
+      <section id="process" className={styles.process}>
+        <div className={styles.processInner}>
+          <SectionTitle>都市更新的六個階段</SectionTitle>
+          <p className={styles.processLead}>
+            每個階段要做什麼、奇模負責什麼，一次看清楚。
+          </p>
+          <ol className={styles.steps}>
+            {renewalSteps.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <p className={styles.role}>
+                  <span>奇模協助</span>
+                  {step.role}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="faq" className={styles.faq}>
+        <SectionTitle>常見問題</SectionTitle>
+        {faqs.map((item) => (
+          <details key={item.question}>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </section>
 
       <ContactCta
         title="從前期評估到審議通過，陪您穩健推進"

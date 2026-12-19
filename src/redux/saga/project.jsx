@@ -5,6 +5,7 @@ import {
   DELETE_PROJECT,
   FETCH_PROJECT_BY_ID,
   FETCH_PROJECT_DATA,
+  IMPORT_PROJECTS,
   RESET_PROJECT_DATA,
   UPDATE_CATEGORY,
   UPDATE_PROJECT,
@@ -20,6 +21,8 @@ import {
   fetchProjectByIdSuccess,
   fetchProjectDataFailure,
   fetchProjectDataSuccess,
+  importProjectsFailure,
+  importProjectsSuccess,
   resetProjectDataFailure,
   resetProjectDataSuccess,
   updateCategoryFailure,
@@ -114,6 +117,43 @@ function* resetProjectDataSaga() {
   }
 }
 
+function* importProjectsSaga(action) {
+  const payloads = action.payload?.payloads || [];
+  const failures = [];
+  let collections = null;
+
+  try {
+    for (const item of payloads) {
+      try {
+        collections = yield call(projectService.createProject, item.payload);
+      } catch (error) {
+        failures.push({
+          rowNumber: item.rowNumber,
+          title: item.payload?.title || "",
+          message: error?.message || "新增專案失敗",
+        });
+      }
+    }
+
+    if (!collections) {
+      collections = yield call(projectService.fetchProjectData);
+    }
+
+    yield put(
+      importProjectsSuccess({
+        ...collections,
+        importResult: {
+          successCount: payloads.length - failures.length,
+          failureCount: failures.length,
+          failures,
+        },
+      }),
+    );
+  } catch (error) {
+    yield put(importProjectsFailure(error?.message || "批量匯入失敗"));
+  }
+}
+
 export default function* projectSaga() {
   yield takeLatest(FETCH_PROJECT_DATA, fetchProjectDataSaga);
   yield takeLatest(FETCH_PROJECT_BY_ID, fetchProjectByIdSaga);
@@ -124,4 +164,5 @@ export default function* projectSaga() {
   yield takeEvery(UPDATE_CATEGORY, updateCategorySaga);
   yield takeEvery(DELETE_CATEGORY, deleteCategorySaga);
   yield takeEvery(RESET_PROJECT_DATA, resetProjectDataSaga);
+  yield takeLatest(IMPORT_PROJECTS, importProjectsSaga);
 }

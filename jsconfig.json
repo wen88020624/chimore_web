@@ -10,6 +10,6 @@
       "@utils/*": ["./src/utils/*"]
     }
   },
-  "include": ["src/**/*.js", "src/**/*.jsx"],
+  "include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.mjs", "src/**/*.d.ts"],
   "exclude": ["node_modules", ".next"]
 }

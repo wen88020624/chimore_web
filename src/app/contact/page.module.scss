@@ -30,3 +30,43 @@
   font-size: 18px;
   font-weight: 500;
 }
+
+.prepare {
+  padding: 56px 24px;
+  background: vars.$band-bg;
+}
+
+.prepareInner {
+  max-width: calc(#{vars.$max-width} - 48px);
+  margin: 0 auto;
+
+  h2 {
+    margin: 0;
+    font-family: vars.$font-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: vars.$primary-dark;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: vars.$text-secondary;
+  }
+
+  ul {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
+  }
+
+  li {
+    padding: 16px 20px;
+    background: vars.$white;
+    border: 1px solid vars.$border-color;
+    font-weight: 500;
+  }
+}

@@ -2,6 +2,7 @@
 
 import CategoryPanel from "@components/project-admin/CategoryPanel";
 import ProjectEditModal from "@components/project-admin/ProjectEditModal";
+import ProjectImportModal from "@components/project-admin/ProjectImportModal";
 import ProjectTable from "@components/project-admin/ProjectTable";
 import { useDispatch, useSelector } from "@hooks/use-redux";
 import Button from "@mui/joy/Button";
@@ -25,6 +26,7 @@ export default function AdminProjectsContent() {
   const [modalOpen, setModalOpen] = useState(false);
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const [savedMessage, setSavedMessage] = useState("");
+  const [importModalOpen, setImportModalOpen] = useState(false);
   const useMock = isUseProjectMock();
 
   useEffect(() => {
@@ -86,6 +88,13 @@ export default function AdminProjectsContent() {
           <Button onClick={handleAdd}>新增案例</Button>
           <Button variant="outlined" onClick={() => setCategoryModalOpen(true)}>
             管理分類
+          </Button>
+          <Button
+            variant="outlined"
+            onClick={() => setImportModalOpen(true)}
+            disabled={categories.length === 0}
+          >
+            批量匯入
           </Button>
           {useMock ? (
             <Button variant="outlined" color="neutral" onClick={handleReset}>
@@ -149,6 +158,13 @@ export default function AdminProjectsContent() {
       >
         {savedMessage}
       </Snackbar>
+
+      <ProjectImportModal
+        open={importModalOpen}
+        categories={categories}
+        saving={saving}
+        onClose={() => setImportModalOpen(false)}
+      />
     </div>
   );
 }

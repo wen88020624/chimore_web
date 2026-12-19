@@ -30,6 +30,27 @@ a {
   color: inherit;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+// 鍵盤操作時才出現
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 200;
+  padding: 10px 20px;
+  background: vars.$primary-dark;
+  color: vars.$white;
+
+  &:focus {
+    top: 12px;
+  }
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid vars.$primary-color;

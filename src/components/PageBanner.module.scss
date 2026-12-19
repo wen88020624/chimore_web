@@ -28,6 +28,8 @@
   color: vars.$text-secondary;
 
   a {
+    display: inline-block;
+    padding: 6px 0;
     text-decoration: none;
 
     &:hover {
@@ -47,10 +49,18 @@
   text-wrap: balance;
 }
 
+.longTitle {
+  composes: pageBannerTitle;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
 .pageBannerSubtitle {
   margin: 0;
   max-width: 28em;
   color: vars.$text-secondary;
+  text-wrap: balance;
 }
 
 // 照片延伸到視窗右緣，左側以底色漸層銜接文字區

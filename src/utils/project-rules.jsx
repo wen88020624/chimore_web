@@ -11,6 +11,11 @@ export const projectRules = {
   siteArea: {},
   features: {},
   status: {},
+  sortOrder: {
+    min: { value: 1, message: "請輸入 1 以上的數字" },
+    validate: (value) =>
+      value === "" || Number.isInteger(Number(value)) || "請輸入整數",
+  },
 };
 
 export const categoryRules = {
@@ -25,5 +30,8 @@ export const PROJECT_STATUSES = [
   "執行中",
   "審議中",
   "審議通過",
-  "已完成",
+  "待核定",
+  "已核定",
+  "施工中",
+  "已完工",
 ];

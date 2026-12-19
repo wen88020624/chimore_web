@@ -60,6 +60,14 @@
   padding: 36px 0;
   border-top: 1px solid vars.$border-color;
   scroll-margin-top: calc(#{vars.$header-height} + 8px);
+
+  // 從圖示跳過來時標示目前段落
+  &:target .serviceTitle {
+    text-decoration: underline;
+    text-decoration-color: vars.$primary-color;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
 }
 
 .serviceTitle {
@@ -106,7 +114,146 @@
   }
 }
 
+.caseLink {
+  grid-column: 2;
+  justify-self: start;
+  padding: 6px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: vars.$primary-color;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 820px) {
+    grid-column: 1;
+  }
+}
+
+.process {
+  padding: 88px 24px;
+  background: vars.$band-bg;
+  scroll-margin-top: vars.$header-height;
+}
+
+.processInner {
+  max-width: calc(#{vars.$max-width} - 48px);
+  margin: 0 auto;
+}
+
+.processLead {
+  margin: 0 0 36px;
+  text-align: center;
+  text-wrap: balance;
+  color: vars.$text-secondary;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  li {
+    counter-increment: step;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: vars.$white;
+    border: 1px solid vars.$border-color;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: vars.$primary-dark;
+
+    &::before {
+      content: counter(step);
+      margin-right: 12px;
+      font-size: 28px;
+      color: vars.$primary-color;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: vars.$text-secondary;
+  }
+}
+
+.steps .role {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid vars.$border-color;
+  font-weight: 500;
+  color: vars.$text-color;
+
+  span {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: vars.$primary-color;
+  }
+}
+
+.faq {
+  max-width: 808px;
+  margin: 0 auto;
+  padding: 88px 24px;
+  scroll-margin-top: vars.$header-height;
+
+  details {
+    border-bottom: 1px solid vars.$border-color;
+  }
+
+  summary {
+    padding: 18px 0;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &::marker {
+      color: vars.$primary-color;
+    }
+
+    &:hover {
+      color: vars.$primary-dark;
+    }
+  }
+
+  p {
+    margin: 0;
+    padding: 0 0 22px 20px;
+    line-height: 1.9;
+    color: vars.$text-secondary;
+  }
+}
+
 @media (max-width: 820px) {
+  .faq {
+    padding-block: 56px;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .process {
+    padding-block: 56px;
+    scroll-margin-top: vars.$header-height-mobile;
+  }
+
   .iconNav {
     padding-block: 36px;
   }
@@ -131,7 +278,7 @@
   .serviceRow {
     grid-template-columns: minmax(0, 1fr);
     padding: 28px 0;
-    scroll-margin-top: 128px;
+    scroll-margin-top: calc(#{vars.$header-height-mobile} + 8px);
   }
 }
 

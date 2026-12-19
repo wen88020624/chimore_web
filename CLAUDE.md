@@ -42,13 +42,15 @@ Components never call the network directly. Flow is: component `dispatch(action)
 - HTTP goes through `fetchApi` (`src/redux/api/apiService.jsx`, a thin `fetch` wrapper; no axios). Endpoints are in `src/redux/api/API.jsx`, prefixed by `NEXT_PUBLIC_API_BASE_URL`.
 
 ### Project data: API vs. localStorage mock
-`src/redux/api/projectService.jsx` is a facade the project saga calls; it dispatches each call to either `projectApiService` (backend) or `projectMockService` (browser localStorage, key `chimore_projects_v3`, seeded from `src/utils/project-seed-data.jsx`). The switch is `isUseProjectMock()` in `src/utils/project-config.jsx`:
+`src/redux/api/projectService.jsx` is a facade the project saga calls; it dispatches each call to either `projectApiService` (backend) or `projectMockService` (browser localStorage, key `chimore_projects_v4`, seeded from `src/utils/project-seed-data.jsx`). The switch is `isUseProjectMock()` in `src/utils/project-config.jsx`:
 - `NEXT_PUBLIC_USE_PROJECT_MOCK=true` → mock; `=false` → API.
 - Unset → API if `NEXT_PUBLIC_API_BASE_URL` is set, otherwise mock.
 
 Any new project operation must be implemented in **both** services and exposed through the facade. Backend shapes are converted via `src/utils/project-normalize.jsx` (`normalizeProject` maps `imageUrl` → `image`, fills defaults; `toApiProjectPayload` goes the other way). When using the API, the separate backend must be running and seeded (`npm run db:seed` in the backend repo).
 
-`src/hooks/use-project-data.jsx` is the shared read hook for public pages: it fetches on mount and derives featured projects / the ordered project list via `src/utils/project-view-utils.jsx`.
+`src/hooks/use-project-data.jsx` is the shared read hook for public pages: it fetches on mount and derives featured projects / the ordered project list via `src/utils/project-view-utils.jsx`. Public pages pass server-loaded `initialData` into it. Phase (進行中/已完工), progress bar, district and street labels are all derived there from `status` and `siteLocation` (format: 縣市＋行政區＋路名).
+
+Seed cases in `project-seed-data.jsx` come from the Taipei 都市更新處 public lists; keep `caseSource.date` in `site-data.jsx` in sync when updating them, and bump the storage key so browsers pick up new seeds.
 
 ### Admin access & feature switches
 `src/middleware.js` puts HTTP Basic auth on `/admin/*` using `ADMIN_USER` / `ADMIN_PASSWORD`; without them the admin is closed outside `next dev`. It only guards the page, not the backend API. The contact form renders only when `NEXT_PUBLIC_CONTACT_FORM_ENABLED=true` (the backend has no `/api/contact` yet). Empty values in `site-constants.jsx` / `site-data.jsx` (phone, Facebook, team, stats) hide their sections.

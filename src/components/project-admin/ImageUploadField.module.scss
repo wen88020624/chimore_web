@@ -1,7 +1,15 @@
-.fileInput {
-  display: block;
-  width: 100%;
+.fileButton {
+  position: relative;
+  align-self: flex-start;
   margin-bottom: 0.75rem;
+}
+
+// 視覺隱藏但保留鍵盤操作
+.fileInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .previewWrap {

@@ -192,86 +192,27 @@
   object-fit: cover;
 }
 
-// ---------- quick nav: 3 square photo cards ----------
-.quickNav {
-  padding: 88px 24px;
-}
-
-.quickNavGrid {
-  max-width: vars.$max-width;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.quickNavCard {
-  display: block;
-  text-decoration: none;
-}
-
-.quickNavPhoto {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  box-shadow: vars.$shadow-md;
-
-  img {
-    object-fit: cover;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      transparent 55%,
-      rgba(20, 50, 42, 0.42)
-    );
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    img {
-      transition: transform 0.6s ease;
-    }
-
-    .quickNavCard:hover & img {
-      transform: scale(1.04);
-    }
-  }
-}
-
-.quickNavIcon {
-  position: absolute;
-  left: 20px;
-  bottom: 18px;
-  z-index: 1;
-  color: vars.$white;
-}
-
-.quickNavLabel {
-  margin-top: 18px;
-  display: flex;
+.textLink {
+  margin-top: 28px;
+  padding: 6px 0;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  font-size: 22px;
-  letter-spacing: 0.1em;
-  color: vars.$primary-color;
+  color: vars.$primary-dark;
+  font-weight: 500;
+  text-decoration: none;
 
-  svg {
-    transition: transform 0.2s ease;
+  &:hover {
+    text-decoration: underline;
   }
+}
 
-  .quickNavCard:hover & svg {
-    transform: translateX(4px);
-  }
+.sectionMore {
+  text-align: center;
 }
 
 // ---------- service strip ----------
 .serviceStrip {
-  background: vars.$band-bg;
   padding: 88px 24px;
 }
 
@@ -335,9 +276,55 @@
   color: vars.$primary-color;
 }
 
+// ---------- audience ----------
+.audienceSection {
+  background: vars.$band-bg;
+  padding: 88px 24px;
+}
+
+.audienceList {
+  max-width: vars.$max-width;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  li {
+    padding: 32px 28px;
+    background: vars.$white;
+    border: 1px solid vars.$border-color;
+    border-top: 3px solid vars.$primary-color;
+  }
+
+  svg {
+    color: vars.$primary-color;
+  }
+
+  h3 {
+    margin: 12px 0 0;
+    font-family: vars.$font-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: vars.$primary-dark;
+  }
+
+  p {
+    margin: 12px 0 0;
+    color: vars.$text-secondary;
+  }
+}
+
+.audienceList .audienceQuestion {
+  font-weight: 500;
+  color: vars.$text-color;
+}
+
 // ---------- office ----------
 .officeSection {
-  background: vars.$band-bg;
+  background: vars.$white;
   padding: 88px 24px;
 }
 
@@ -431,43 +418,10 @@
 }
 
 @media (max-width: 820px) {
+  .audienceList,
   .introInner,
   .officeCard {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  // 手機改成精簡橫列，避免三張大圖把後面內容推太遠
-  .quickNav {
-    padding-block: 40px;
-  }
-
-  .quickNavGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .quickNavCard {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    border: 1px solid vars.$border-color;
-  }
-
-  .quickNavPhoto {
-    flex: 0 0 88px;
-    box-shadow: none;
-  }
-
-  .quickNavIcon {
-    display: none;
-  }
-
-  .quickNavLabel {
-    flex: 1;
-    margin-top: 0;
-    padding-right: 20px;
-    justify-content: space-between;
-    font-size: 18px;
   }
 }
 
@@ -478,6 +432,7 @@
 
   .introSection,
   .serviceStrip,
+  .audienceSection,
   .officeSection {
     padding-block: 56px;
   }

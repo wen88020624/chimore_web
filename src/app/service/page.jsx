@@ -1,8 +1,10 @@
 import ServiceContent from "./content";
 
 export const metadata = {
-  title: "服務項目 | 奇模工程有限公司",
-  description: "奇模提供區域計畫、都市計畫、都市更新及規劃研究等專業顧問服務。",
+  title: "服務項目",
+  description:
+    "奇模的都市更新、都市計畫、區域計畫服務，以及都更六個階段與常見問題說明。",
+  alternates: { canonical: "/service" },
 };
 
 export default function ServicePage() {

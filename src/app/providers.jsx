@@ -4,6 +4,9 @@ import { CssVarsProvider, extendTheme } from "@mui/joy/styles";
 import store from "@redux/store";
 import { Provider } from "react-redux";
 
+// hydrate 時固定用初始狀態，避免資料先載入完成而與伺服器輸出不一致
+const initialState = store.getState();
+
 // Joy 元件（Button、Chip…）的 primary 色系對齊 styles/variables.module.scss
 const theme = extendTheme({
   fontFamily: {
@@ -33,7 +36,7 @@ const theme = extendTheme({
 
 export default function Providers({ children }) {
   return (
-    <Provider store={store}>
+    <Provider store={store} serverState={initialState}>
       <CssVarsProvider theme={theme} defaultMode="light">
         {children}
       </CssVarsProvider>

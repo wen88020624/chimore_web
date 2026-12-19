@@ -1,0 +1,11 @@
+@use 'styles/variables.module.scss' as vars;
+
+.source {
+  margin: 32px 0 0;
+  font-size: 14px;
+  color: vars.$text-secondary;
+
+  a {
+    color: vars.$primary-color;
+  }
+}

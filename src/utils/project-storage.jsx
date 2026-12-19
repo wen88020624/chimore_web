@@ -1,7 +1,7 @@
-import { getSeedData } from "./project-seed-data";
+import { PREVIOUS_SEED_IDS, getSeedData } from "./project-seed-data";
 
-const STORAGE_KEY = "chimore_projects_v3";
-const PREVIOUS_STORAGE_KEY = "chimore_projects_v2";
+const STORAGE_KEY = "chimore_projects_v4";
+const PREVIOUS_STORAGE_KEYS = ["chimore_projects_v3", "chimore_projects_v2"];
 
 function isBrowser() {
   return typeof window !== "undefined";
@@ -36,22 +36,39 @@ function writeStorage(data) {
   window.dispatchEvent(new CustomEvent("chimore-projects-updated"));
 }
 
-// 從舊版資料升級：沒編輯過的預設案例換成新內容，使用者改過或新增的保留
+// 從舊版資料升級：沒編輯過的預設案例換成新內容（已停用的移除），
+// 使用者改過或新增的保留，再補上這一版新加入的案例
 function migratePreviousData() {
-  const previous = readStorage(PREVIOUS_STORAGE_KEY);
-  if (!previous?.categories || !previous?.projects) {
+  const previous = PREVIOUS_STORAGE_KEYS.map(readStorage).find(
+    (data) => data?.categories && data?.projects,
+  );
+  if (!previous) {
     return null;
   }
 
+  const seed = getSeedData();
   const seedById = new Map(
-    getSeedData().projects.map((project) => [project.id, project]),
+    seed.projects.map((project) => [project.id, project]),
+  );
+  const keptProjects = previous.projects
+    .map((project) =>
+      project.updatedAt || !PREVIOUS_SEED_IDS.includes(project.id)
+        ? project
+        : seedById.get(project.id),
+    )
+    .filter(Boolean);
+  const categoryIds = new Set(
+    previous.categories.map((category) => category.id),
+  );
+  const addedProjects = seed.projects.filter(
+    (project) =>
+      !PREVIOUS_SEED_IDS.includes(project.id) &&
+      categoryIds.has(project.categoryId),
   );
 
   return {
     categories: previous.categories,
-    projects: previous.projects.map((project) =>
-      project.updatedAt ? project : (seedById.get(project.id) ?? project),
-    ),
+    projects: [...keptProjects, ...addedProjects],
   };
 }
 

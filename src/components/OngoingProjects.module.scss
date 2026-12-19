@@ -1,0 +1,113 @@
+@use 'styles/variables.module.scss' as vars;
+
+.section {
+  padding: 88px 24px;
+  background: vars.$white;
+
+  @media (max-width: 520px) {
+    padding-block: 56px;
+  }
+}
+
+.heading {
+  margin-bottom: 44px;
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    font-family: vars.$font-serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: vars.$primary-dark;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: vars.$text-secondary;
+  }
+}
+
+.list {
+  max-width: vars.$max-width;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+
+  a {
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid vars.$border-color;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: vars.$primary-color;
+    }
+  }
+
+  p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: vars.$text-secondary;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.district {
+  font-family: vars.$font-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: vars.$primary-dark;
+}
+
+.status {
+  padding: 1px 12px;
+  border-radius: 999px;
+  background: vars.$primary-light;
+  font-size: 14px;
+  font-weight: 500;
+  color: vars.$primary-dark;
+}
+
+.more {
+  margin-top: 36px;
+  text-align: center;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 28px;
+    border: 1.5px solid vars.$primary-color;
+    color: vars.$primary-color;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      background: vars.$primary-color;
+      color: vars.$white;
+    }
+  }
+}

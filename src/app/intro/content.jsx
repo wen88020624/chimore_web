@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  CaseSource,
   CircularImage,
+  ClientList,
   ContactCta,
   PageBanner,
   SectionTitle,
@@ -11,6 +13,7 @@ import {
   groupPhotos,
   homeIntro,
   introPhilosophy,
+  milestones,
   teamLeaders,
   teamMembers,
   teamStats,
@@ -43,7 +46,7 @@ function PeopleSection({ title, people, imageSize, className }) {
   );
 }
 
-export default function IntroContent() {
+export default function IntroContent({ initialData }) {
   const stats = [
     {
       label: "服務年資",
@@ -56,10 +59,9 @@ export default function IntroContent() {
   return (
     <>
       <PageBanner
-        src="/assets/introBanner.jpg"
-        alt="認識奇模"
-        title="認識奇模"
-        subtitle="2006 年成立於台北，專注都市計畫與都市更新的專業顧問團隊。"
+        src="/assets/introBgImg.jpg"
+        title="公司簡介"
+        subtitle="專注都市更新與都市計畫的顧問公司，2006 年成立於台北。"
       />
 
       <section className={styles.section}>
@@ -105,6 +107,23 @@ export default function IntroContent() {
           </dl>
         </div>
       </section>
+
+      <section className={styles.section}>
+        <div className={styles.inner}>
+          <SectionTitle>專業歷程</SectionTitle>
+          <ol className={styles.timeline}>
+            {milestones.map((item) => (
+              <li key={item.year}>
+                <span className={styles.year}>{item.year}</span>
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ol>
+          <CaseSource className={styles.timelineSource} />
+        </div>
+      </section>
+
+      <ClientList initialData={initialData} />
 
       <PeopleSection
         title="專業團隊"

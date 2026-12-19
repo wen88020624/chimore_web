@@ -247,7 +247,17 @@ export default function ProjectTable({ projects, categories, onEdit, saving }) {
               displayedProjects.map((project) => (
                 <tr key={project.id}>
                   <td>
-                    <Typography level="title-sm">{project.title}</Typography>
+                    <Typography level="title-sm">
+                      <a
+                        href={`/projects/${project.id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="在新分頁查看前台頁面"
+                        className={styles.titleLink}
+                      >
+                        {project.title}
+                      </a>
+                    </Typography>
                   </td>
                   <td>
                     {getCategoryTitle(categories, project.categoryId) || "—"}

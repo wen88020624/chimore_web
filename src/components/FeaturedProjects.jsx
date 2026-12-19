@@ -1,7 +1,7 @@
 "use client";
 
 import useProjectData from "@hooks/use-project-data";
-import { isInlineImage } from "@utils/project-view-utils";
+import { isLocalImage } from "@utils/project-view-utils";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./FeaturedProjects.module.scss";
@@ -12,8 +12,9 @@ export default function FeaturedProjects({
   subtitle,
   showMoreLink = false,
   className = "",
+  initialData,
 }) {
-  const { featuredProjects, loading } = useProjectData();
+  const { featuredProjects, loading } = useProjectData(initialData);
 
   if (loading && featuredProjects.length === 0) {
     return (
@@ -35,19 +36,24 @@ export default function FeaturedProjects({
           key={project.id}
           className={index % 2 ? styles.caseRowFlip : styles.caseRow}
         >
-          <div className={styles.caseImage}>
+          <Link
+            href={`/projects/${project.id}`}
+            className={styles.caseImage}
+            aria-hidden="true"
+            tabIndex={-1}
+          >
             {project.image ? (
               <Image
                 src={project.image}
                 alt={project.title}
                 fill
                 sizes="(max-width: 820px) 100vw, 560px"
-                unoptimized={isInlineImage(project.image)}
+                unoptimized={!isLocalImage(project.image)}
               />
             ) : (
               <BuildingIcon size={64} />
             )}
-          </div>
+          </Link>
           <div className={styles.caseText}>
             {project.status && (
               <span className={styles.status}>{project.status}</span>

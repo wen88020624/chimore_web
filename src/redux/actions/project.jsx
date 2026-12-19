@@ -35,6 +35,10 @@ export const RESET_PROJECT_DATA = "RESET_PROJECT_DATA";
 export const RESET_PROJECT_DATA_SUCCESS = "RESET_PROJECT_DATA_SUCCESS";
 export const RESET_PROJECT_DATA_FAILURE = "RESET_PROJECT_DATA_FAILURE";
 
+export const IMPORT_PROJECTS = "IMPORT_PROJECTS";
+export const IMPORT_PROJECTS_SUCCESS = "IMPORT_PROJECTS_SUCCESS";
+export const IMPORT_PROJECTS_FAILURE = "IMPORT_PROJECTS_FAILURE";
+
 export const fetchProjectData = () => ({ type: FETCH_PROJECT_DATA });
 
 export const fetchProjectDataSuccess = (payload) => ({
@@ -165,5 +169,20 @@ export const resetProjectDataSuccess = (payload) => ({
 
 export const resetProjectDataFailure = (error) => ({
   type: RESET_PROJECT_DATA_FAILURE,
+  error,
+});
+
+export const importProjects = (payload) => ({
+  type: IMPORT_PROJECTS,
+  payload,
+});
+
+export const importProjectsSuccess = (payload) => ({
+  type: IMPORT_PROJECTS_SUCCESS,
+  payload,
+});
+
+export const importProjectsFailure = (error) => ({
+  type: IMPORT_PROJECTS_FAILURE,
   error,
 });

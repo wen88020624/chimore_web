@@ -1,19 +1,25 @@
 "use client";
 
-import { ArrowRightIcon, FeaturedProjects, Icon } from "@components";
+import {
+  ArrowRightIcon,
+  FeaturedProjects,
+  Icon,
+  OngoingProjects,
+  ProjectStats,
+} from "@components";
 import { toTelHref } from "@utils/contact-links";
 import { OFFICES } from "@utils/site-constants";
 import {
+  audiences,
   homeHero,
   homeIntro,
-  quickNavLinks,
   serviceSections,
 } from "@utils/site-data";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.scss";
 
-export default function HomeContent() {
+export default function HomeContent({ initialData }) {
   const office = OFFICES[0];
 
   return (
@@ -49,6 +55,8 @@ export default function HomeContent() {
         </div>
       </section>
 
+      <ProjectStats initialData={initialData} />
+
       <section className={styles.introSection}>
         <div className={styles.introInner}>
           <div>
@@ -65,11 +73,14 @@ export default function HomeContent() {
                 </div>
               ))}
             </dl>
+            <Link href="/intro" className={styles.textLink}>
+              認識奇模 <ArrowRightIcon size={18} />
+            </Link>
           </div>
           <div className={styles.introImageWrap}>
             <Image
               src="/assets/workspaceEnv.jpg"
-              alt="奇模團隊開會討論"
+              alt=""
               fill
               sizes="(max-width: 820px) 100vw, 45vw"
               className={styles.introImage}
@@ -78,39 +89,10 @@ export default function HomeContent() {
         </div>
       </section>
 
-      <section className={styles.quickNav}>
-        <div className={styles.quickNavGrid}>
-          {quickNavLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={styles.quickNavCard}
-            >
-              <div className={styles.quickNavPhoto}>
-                <Image
-                  src={link.image}
-                  alt={link.imageAlt}
-                  fill
-                  sizes="(max-width: 820px) 440px, 33vw"
-                />
-                <Icon
-                  name={link.icon}
-                  size={36}
-                  className={styles.quickNavIcon}
-                />
-              </div>
-              <span className={styles.quickNavLabel}>
-                {link.label} <ArrowRightIcon size={18} />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       <section className={styles.serviceStrip}>
         <div className={styles.sectionHeading}>
           <h2>服務項目</h2>
-          <p>從上位計畫到單一基地，提供完整的規劃與審議服務</p>
+          <p>以都市更新為核心，延伸到都市計畫與規劃研究</p>
         </div>
         <ul className={styles.serviceList}>
           {serviceSections.map((item) => (
@@ -124,11 +106,41 @@ export default function HomeContent() {
             </li>
           ))}
         </ul>
+        <div className={styles.sectionMore}>
+          <Link href="/service" className={styles.textLink}>
+            了解服務內容 <ArrowRightIcon size={18} />
+          </Link>
+        </div>
       </section>
 
+      <section className={styles.audienceSection}>
+        <div className={styles.sectionHeading}>
+          <h2>我們協助誰</h2>
+          <p>不同的身分，需要的協助也不同</p>
+        </div>
+        <ul className={styles.audienceList}>
+          {audiences.map((item) => (
+            <li key={item.id}>
+              <Icon name={item.icon} size={32} />
+              <h3>{item.title}</h3>
+              <p className={styles.audienceQuestion}>「{item.question}」</p>
+              <p>{item.help}</p>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.sectionMore}>
+          <Link href="/service#process" className={styles.textLink}>
+            看都市更新的六個階段 <ArrowRightIcon size={18} />
+          </Link>
+        </div>
+      </section>
+
+      <OngoingProjects initialData={initialData} />
+
       <FeaturedProjects
-        title="案例實績"
-        subtitle="近期通過審議的都市更新案"
+        initialData={initialData}
+        title="精選案例"
+        subtitle="奇模參與規劃的都市更新案"
         showMoreLink
       />
 

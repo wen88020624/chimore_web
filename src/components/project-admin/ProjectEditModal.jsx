@@ -32,6 +32,7 @@ const emptyValues = {
   features: "",
   status: "",
   isFeatured: false,
+  sortOrder: "",
 };
 
 function projectToFormValues(project) {
@@ -51,6 +52,7 @@ function projectToFormValues(project) {
     features: project.features || "",
     status: project.status || "",
     isFeatured: Boolean(project.isFeatured),
+    sortOrder: project.sortOrder ?? "",
   };
 }
 
@@ -68,7 +70,12 @@ export default function ProjectEditModal({
   // idle → submitted（已送出）→ saving（儲存中），結束後依 error 決定是否關閉
   const submitPhase = useRef("idle");
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty },
+  } = useForm({
     defaultValues: emptyValues,
   });
 
@@ -108,9 +115,10 @@ export default function ProjectEditModal({
 
   const onSubmit = (values) => {
     submitPhase.current = "submitted";
-    const { image, ...rest } = values;
+    const { image, sortOrder, ...rest } = values;
     const payload = {
       ...rest,
+      sortOrder: Number(sortOrder) || (project?.sortOrder ?? 0),
       imageUrl: image.imageUrl,
       imageFile: image.imageFile,
     };
@@ -123,7 +131,10 @@ export default function ProjectEditModal({
   };
 
   const handleClose = () => {
-    if (!saving) {
+    if (saving) {
+      return;
+    }
+    if (!isDirty || window.confirm("尚未儲存，確定要放棄修改嗎？")) {
       onClose();
     }
   };
@@ -206,6 +217,15 @@ export default function ProjectEditModal({
               placeholder="選擇狀態"
               options={statusOptions}
             />
+            {isEdit && (
+              <FormField
+                name="sortOrder"
+                control={control}
+                label="顯示順序（數字小的在前）"
+                type="number"
+                rules={projectRules.sortOrder}
+              />
+            )}
           </div>
 
           <Controller

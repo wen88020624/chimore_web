@@ -2,7 +2,7 @@
 
 .featuredSection {
   padding-top: 88px;
-  background: vars.$white;
+  background: vars.$band-bg;
 }
 
 .loading {
@@ -61,9 +61,13 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: vars.$band-bg;
+  background: vars.$white;
   border: 1px solid vars.$border-color;
   color: vars.$primary-color;
+
+  &:hover {
+    border-color: vars.$primary-color;
+  }
 
   img {
     object-fit: contain;
@@ -120,6 +124,7 @@
 }
 
 .caseLink {
+  padding: 4px 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -166,5 +171,23 @@
 
   .caseText {
     padding: 24px 0 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .featuredSection {
+    padding-top: 56px;
+  }
+
+  .heading {
+    margin-bottom: 8px;
+  }
+
+  .caseRow {
+    padding-block: 28px;
+  }
+
+  .moreLinkWrap {
+    padding: 24px 24px 56px;
   }
 }
