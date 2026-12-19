@@ -182,6 +182,11 @@
       background: vars.$primary-color;
     }
 
+    a {
+      color: vars.$primary-dark;
+      text-underline-offset: 4px;
+    }
+
     &:last-child {
       padding-bottom: 0;
 

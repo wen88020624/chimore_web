@@ -8,8 +8,9 @@ import { contactRules } from "@utils/contact-rules";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import styles from "./ContactUs.module.scss";
+import JoyTheme from "./JoyTheme";
 
-export default function ContactUs() {
+function ContactForm() {
   const dispatch = useDispatch();
   const { loading, success, error } = useSelector((state) => state.contact);
   const { control, handleSubmit, reset } = useForm({
@@ -83,5 +84,13 @@ export default function ContactUs() {
         </div>
       </form>
     </section>
+  );
+}
+
+export default function ContactUs() {
+  return (
+    <JoyTheme>
+      <ContactForm />
+    </JoyTheme>
   );
 }

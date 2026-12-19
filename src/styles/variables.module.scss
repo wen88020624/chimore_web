@@ -19,9 +19,10 @@ $border-radius: 4px;
 $border-radius-lg: 8px;
 $shadow-sm: 0 2px 10px rgba(30, 70, 60, 0.06);
 $shadow-md: 0 8px 24px rgba(30, 70, 60, 0.1);
-$font-sans: var(--font-sans), 'PingFang TC', 'Microsoft JhengHei', system-ui,
-  sans-serif;
-$font-serif: var(--font-serif), 'Songti TC', 'PMingLiU', serif;
+// 內文用裝置內建的黑體，只有標題載入網頁字型，避免手機下載過多字型檔
+$font-sans: -apple-system, 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC',
+  'Microsoft JhengHei', system-ui, sans-serif;
+$font-serif: var(--font-serif), 'Noto Serif TC Variable', 'Songti TC', 'PMingLiU', serif;
 
 :export {
   primaryColor: $primary-color;

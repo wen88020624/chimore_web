@@ -14,9 +14,6 @@ importers:
       '@emotion/styled':
         specifier: ^11.14.0
         version: 11.14.1(@emotion/react@11.14.0(react@19.2.7))(react@19.2.7)
-      '@fontsource-variable/noto-sans-tc':
-        specifier: ^5.3.2
-        version: 5.3.2
       '@fontsource-variable/noto-serif-tc':
         specifier: ^5.3.2
         version: 5.3.2
@@ -233,9 +230,6 @@ packages:
 
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
-
-  '@fontsource-variable/noto-sans-tc@5.3.2':
-    resolution: {integrity: sha512-aNag5M9caPp/WveA3mzC3fjGBDDPoQmV20lDEk9QuXqEb9q7iEyVM095J2RZ8tyagcJVPfShAyKeOHbeljQVBw==}
 
   '@fontsource-variable/noto-serif-tc@5.3.2':
     resolution: {integrity: sha512-EVY1QSgrn61maJPoMMbCviUCO4UbfH50DvVofRTAi/XJ/gFDGewwU4R8nqZ5sapTt4dvyynguJRJykK2Jtuzsg==}
@@ -1183,8 +1177,6 @@ snapshots:
       react-dom: 19.2.7(react@19.2.7)
 
   '@floating-ui/utils@0.2.11': {}
-
-  '@fontsource-variable/noto-sans-tc@5.3.2': {}
 
   '@fontsource-variable/noto-serif-tc@5.3.2': {}
 

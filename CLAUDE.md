@@ -31,7 +31,9 @@ Each route folder under `src/app` uses three files:
 - `content.jsx` — `"use client"`; all hooks, dispatch, and component composition.
 - `page.module.scss` — page-scoped styles (never add a plain `page.scss`).
 
-`src/app/layout.jsx` wraps everything in `Providers` (`src/app/providers.jsx`: Redux `Provider` + Joy `CssVarsProvider`) with shared `Header`/`Footer`.
+`src/app/layout.jsx` wraps everything in `Providers` (`src/app/providers.jsx`: Redux `Provider`) with shared `Header`/`Footer`. Joy UI is only for the admin and the contact form, wrapped by `src/components/JoyTheme.jsx`; public pages use native tags (Joy's inline emotion styles cause hydration errors on streamed pages).
+
+Body text uses system fonts. Headings use a subset font (`src/fonts/noto-serif-tc-subset.woff2`, only characters used on the site); other characters fall back to the full font loaded lazily in `Providers`.
 
 ### Data flow (Redux + Saga)
 Components never call the network directly. Flow is: component `dispatch(action)` → saga (`src/redux/saga/*`) → service → `*_SUCCESS` / `*_FAILURE` action → reducer (`src/redux/reducers/*`).

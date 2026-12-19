@@ -64,6 +64,16 @@
     font-weight: 400;
     line-height: 1.6;
     color: vars.$text-secondary;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 520px) {
+    gap: 12px;
+
+    a {
+      padding: 16px;
+      gap: 4px;
+    }
   }
 }
 

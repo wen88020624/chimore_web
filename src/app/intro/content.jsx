@@ -19,6 +19,7 @@ import {
   teamStats,
 } from "@utils/site-data";
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./page.module.scss";
 
 function PeopleSection({ title, people, imageSize, className }) {
@@ -115,7 +116,11 @@ export default function IntroContent({ initialData }) {
             {milestones.map((item) => (
               <li key={item.year}>
                 <span className={styles.year}>{item.year}</span>
-                <span>{item.text}</span>
+                {item.href ? (
+                  <Link href={item.href}>{item.text}</Link>
+                ) : (
+                  <span>{item.text}</span>
+                )}
               </li>
             ))}
           </ol>

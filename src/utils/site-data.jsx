@@ -158,11 +158,23 @@ export const renewalSteps = [
 // 資料來源：臺北市都市更新處「都市更新核定案件一覽表」
 export const milestones = [
   { year: "2006", text: "奇模工程有限公司成立於台北" },
-  { year: "2008", text: "中正區臨沂段二小段363地號等更新案，事業計畫核定" },
-  { year: "2013", text: "南港區南港段 R13 街廓，權利變換計畫變更核定" },
+  {
+    year: "2008",
+    text: "中正區臨沂段二小段363地號等更新案，事業計畫核定",
+    href: "/projects/zhongzheng-linyi-363",
+  },
+  {
+    year: "2013",
+    text: "南港區南港段 R13 街廓，權利變換計畫變更核定",
+    href: "/projects/nangang-nangang-527",
+  },
   { year: "2019", text: "中正、北投、大同、內湖共 5 案事業計畫核定" },
   { year: "2022", text: "大安、南港共 3 案事業計畫核定" },
-  { year: "2026", text: "北投區振興段四小段400地號等更新案，事業計畫核定" },
+  {
+    year: "2026",
+    text: "北投區振興段四小段400地號等更新案，事業計畫核定",
+    href: "/projects/beitou-zhenxing-400",
+  },
 ];
 
 export const caseSource = {

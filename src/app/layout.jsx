@@ -1,10 +1,16 @@
 import { Footer, Header } from "@components";
-// 字型隨網站打包；next/font/google 在建置時連 Google 會偶發失敗
-import "@fontsource-variable/noto-sans-tc";
-import "@fontsource-variable/noto-serif-tc";
 import { SITE_URL } from "@utils/site-url";
+import localFont from "next/font/local";
 import Providers from "./providers";
 import "./globals.scss";
+
+// 標題明體只含網站用到的字；沒收錄的字由 Providers 載入的完整字型補上
+const headingFont = localFont({
+  src: "../fonts/noto-serif-tc-subset.woff2",
+  weight: "700",
+  variable: "--font-serif",
+  adjustFontFallback: false,
+});
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,7 +29,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="zh-TW">
+    <html lang="zh-TW" className={headingFont.variable}>
       <body>
         <Providers>
           <a href="#main" className="skip-link">

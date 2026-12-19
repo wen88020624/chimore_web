@@ -1,13 +1,19 @@
 "use client";
 
-import { ContactUs, FacebookLink, OfficeBlock, PageBanner } from "@components";
+import { FacebookLink, OfficeBlock, PageBanner } from "@components";
 import {
   FACEBOOK_URL,
   IS_CONTACT_FORM_ENABLED,
   OFFICES,
 } from "@utils/site-constants";
 import { contactPreparations } from "@utils/site-data";
+import dynamic from "next/dynamic";
 import styles from "./page.module.scss";
+
+// 只有開啟留言表單時才載入 Joy 元件；在瀏覽器端渲染，避免 emotion 樣式造成 hydration 錯誤
+const ContactUs = dynamic(() => import("@components/ContactUs"), {
+  ssr: false,
+});
 
 export default function ContactContent() {
   return (
