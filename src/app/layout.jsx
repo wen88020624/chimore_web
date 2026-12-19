@@ -1,21 +1,9 @@
 import { Footer, Header } from "@components";
-import { Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
+// 字型隨網站打包；next/font/google 在建置時連 Google 會偶發失敗
+import "@fontsource-variable/noto-sans-tc";
+import "@fontsource-variable/noto-serif-tc";
 import Providers from "./providers";
 import "./globals.scss";
-
-const notoSans = Noto_Sans_TC({
-  weight: ["300", "400", "500", "700"],
-  display: "swap",
-  preload: false,
-  variable: "--font-sans",
-});
-
-const notoSerif = Noto_Serif_TC({
-  weight: ["600", "700"],
-  display: "swap",
-  preload: false,
-  variable: "--font-serif",
-});
 
 export const metadata = {
   title: "奇模工程有限公司",
@@ -25,7 +13,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="zh-TW" className={`${notoSans.variable} ${notoSerif.variable}`}>
+    <html lang="zh-TW">
       <body>
         <Providers>
           <Header />
