@@ -5,6 +5,7 @@ import {
   CaseSource,
   ContactCta,
   PageBanner,
+  PhraseText,
 } from "@components";
 import useProjectData from "@hooks/use-project-data";
 import { useDispatch, useSelector } from "@hooks/use-redux";
@@ -14,6 +15,7 @@ import {
   getCategoryTitle,
   getCity,
   getProgressIndex,
+  getShortName,
   hasValue,
   isLocalImage,
 } from "@utils/project-view-utils";
@@ -171,7 +173,7 @@ export default function ProjectDetailContent({
             <small>
               <ArrowRightIcon size={16} /> 上一個案例
             </small>
-            {previous.title}
+            <PhraseText>{getShortName(previous)}</PhraseText>
           </Link>
         ) : (
           <span />
@@ -184,7 +186,7 @@ export default function ProjectDetailContent({
             <small>
               下一個案例 <ArrowRightIcon size={16} />
             </small>
-            {next.title}
+            <PhraseText>{getShortName(next)}</PhraseText>
           </Link>
         ) : (
           <span />

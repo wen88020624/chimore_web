@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styles from "./ContactCta.module.scss";
+import PhraseText from "./PhraseText";
 import { ArrowRightIcon } from "./icons";
 
 export default function ContactCta({
@@ -9,7 +10,9 @@ export default function ContactCta({
 }) {
   return (
     <section className={styles.cta}>
-      <h2 className={styles.title}>{title}</h2>
+      <h2 className={styles.title}>
+        <PhraseText>{title}</PhraseText>
+      </h2>
       <p className={styles.description}>{description}</p>
       <div className={styles.actions}>
         <Link href="/contact" className={styles.primary}>

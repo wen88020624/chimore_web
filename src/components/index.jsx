@@ -8,6 +8,7 @@ export { default as SectionTitle } from "./SectionTitle";
 export { default as FeaturedProjects } from "./FeaturedProjects";
 export { default as CaseSource } from "./CaseSource";
 export { default as ClientList } from "./ClientList";
+export { default as PhraseText } from "./PhraseText";
 export { default as ProjectStats } from "./ProjectStats";
 export { default as OngoingProjects } from "./OngoingProjects";
 export { default as GoogleMapEmbed } from "./GoogleMapEmbed";

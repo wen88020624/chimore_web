@@ -6,6 +6,7 @@ import {
   CaseSource,
   ContactCta,
   PageBanner,
+  PhraseText,
 } from "@components";
 import useProjectData from "@hooks/use-project-data";
 import {
@@ -152,7 +153,9 @@ export default function ProjectsContent({ initialData }) {
                       <span className={styles.status}>{project.status}</span>
                     )}
                   <span className={styles.projectTitle}>
-                    {getStreet(project.siteLocation) || project.title}
+                    <PhraseText>
+                      {getStreet(project.siteLocation) || project.title}
+                    </PhraseText>
                   </span>
                   <span className={styles.projectMeta}>
                     {getStreet(project.siteLocation) && (

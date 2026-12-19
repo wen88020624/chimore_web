@@ -75,6 +75,14 @@ export function getStreet(siteLocation = "") {
     .trim();
 }
 
+// 有路名時以「行政區＋路名」稱呼案件，否則用案名
+export function getShortName(project) {
+  const street = getStreet(project.siteLocation);
+  return street
+    ? `${getDistrict(project.siteLocation)} ${street}`
+    : project.title;
+}
+
 export const PROGRESS_STEPS = [
   { label: "規劃", statuses: ["評估中", "規劃中", "執行中"] },
   { label: "審議", statuses: ["審議中", "審議通過", "待核定"] },

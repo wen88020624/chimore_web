@@ -17,7 +17,7 @@ export default function ServiceContent() {
       <PageBanner
         src="/assets/serviceBanner.jpg"
         title="服務項目"
-        subtitle="從前期評估、計畫編撰到審議協助，提供完整的顧問服務。"
+        subtitle="從前期評估、計畫編撰、審議到完工的顧問服務。"
       />
 
       <nav aria-label="服務項目" className={styles.iconNav}>
@@ -92,7 +92,7 @@ export default function ServiceContent() {
       </section>
 
       <ContactCta
-        title="從前期評估到審議通過，陪您穩健推進"
+        title="從前期評估到完工，一路陪您推進"
         description="想了解您的基地適合哪一項服務，歡迎與我們聯繫。"
       />
     </>
